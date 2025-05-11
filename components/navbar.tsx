@@ -29,10 +29,10 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "glass-effect py-2 shadow-sm" : "bg-transparent py-4"
+        isScrolled ? "glass-effect py-3 shadow-sm" : "bg-transparent py-5"
       }`}
     >
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-6">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <div className="h-10 w-10 rounded-full gradient-teal flex items-center justify-center">
@@ -54,11 +54,10 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-4">
-            <Button variant="outline" className="border-[#58B8B2] text-[#58B8B2] hover:bg-[#58B8B2]/10">
-              Log In
+          <div className="hidden md:flex items-center">
+            <Button asChild className="bg-[#F65075] hover:bg-[#F65075]/90 text-white rounded-full px-6">
+              <Link href="/login">Log In</Link>
             </Button>
-            <Button className="bg-[#F65075] hover:bg-[#F65075]/90 text-white">Sign Up</Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -81,7 +80,7 @@ export function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden glass-effect"
           >
-            <div className="container mx-auto px-4 py-4">
+            <div className="container mx-auto px-6 py-4">
               <nav className="flex flex-col gap-4">
                 {navLinks.map((link) => (
                   <Link
@@ -93,11 +92,10 @@ export function Navbar() {
                     {link.name}
                   </Link>
                 ))}
-                <div className="flex flex-col gap-2 mt-4">
-                  <Button variant="outline" className="border-[#58B8B2] text-[#58B8B2] hover:bg-[#58B8B2]/10 w-full">
-                    Log In
+                <div className="mt-4">
+                  <Button asChild className="bg-[#F65075] hover:bg-[#F65075]/90 text-white w-full rounded-full">
+                    <Link href="/login">Log In</Link>
                   </Button>
-                  <Button className="bg-[#F65075] hover:bg-[#F65075]/90 text-white w-full">Sign Up</Button>
                 </div>
               </nav>
             </div>

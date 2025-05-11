@@ -8,11 +8,12 @@ interface AnimatedSectionProps {
   children: ReactNode
   className?: string
   delay?: number
+  triggerOnce?: boolean
 }
 
-export function AnimatedSection({ children, className = "", delay = 0.2 }: AnimatedSectionProps) {
+export function AnimatedSection({ children, className = "", delay = 0.2, triggerOnce = true }: AnimatedSectionProps) {
   const [ref, inView] = useInView({
-    triggerOnce: true,
+    triggerOnce,
     threshold: 0.1,
   })
 

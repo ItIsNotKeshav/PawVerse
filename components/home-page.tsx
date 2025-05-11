@@ -22,13 +22,13 @@ export default function HomePage() {
 
       <div className="relative z-10 pt-24">
         {/* Hero Section */}
-        <section className="container mx-auto py-16 px-4 md:py-24">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+        <section className="container mx-auto py-24 md:py-32 px-6">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
-              className="space-y-6"
+              className="space-y-8"
             >
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -58,14 +58,14 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.8 }}
-                className="flex flex-wrap gap-4"
+                className="flex flex-wrap gap-4 pt-4"
               >
-                <Button className="bg-[#2B6670] hover:bg-[#2B6670]/90 text-white rounded-full px-6 shadow-md hover:shadow-lg transition-all">
+                <Button className="bg-[#2B6670] hover:bg-[#2B6670]/90 text-white rounded-full px-8 py-6 h-auto text-lg shadow-md hover:shadow-lg transition-all">
                   Join the Movement
                 </Button>
                 <Button
                   variant="outline"
-                  className="border-[#58B8B2] text-[#58B8B2] hover:bg-[#58B8B2]/10 rounded-full px-6"
+                  className="border-[#58B8B2] text-[#58B8B2] hover:bg-[#58B8B2]/10 rounded-full px-8 py-6 h-auto text-lg"
                 >
                   Explore Features
                 </Button>
@@ -75,10 +75,10 @@ export default function HomePage() {
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
-              className="relative h-[400px] rounded-3xl overflow-hidden shadow-xl"
+              className="relative h-[450px] rounded-3xl overflow-hidden shadow-xl"
             >
               <Image
-                src="/placeholder.svg?height=400&width=500"
+                src="/placeholder.svg?height=450&width=550"
                 alt="Happy animals and caretakers"
                 fill
                 className="object-cover"
@@ -88,24 +88,25 @@ export default function HomePage() {
         </section>
 
         {/* About PawVerse */}
-        <section id="features" className="py-20 relative section-wave">
+        <section id="features" className="py-28 relative section-wave">
           <div className="absolute inset-0 bg-gradient-to-b from-[#E0FFFF] to-[#A0DADC]/20 -z-10" />
-          <div className="container mx-auto px-4">
-            <AnimatedSection className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-[#2B6670] mb-4">About PawVerse</h2>
+          <div className="container mx-auto px-6">
+            <AnimatedSection className="text-center mb-20" triggerOnce={false}>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#2B6670] mb-6">About PawVerse</h2>
               <p className="max-w-2xl mx-auto text-[#7AD3D1] text-lg">
                 A comprehensive platform designed to connect animal lovers, veterinarians, shelters, and NGOs to create
                 a better world for our furry friends.
               </p>
             </AnimatedSection>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
               <FeatureCard
                 title="PawMatch"
                 description="Connect with animals waiting for adoption or foster homes"
                 icon={Heart}
                 color="#F65075"
                 delay={0.1}
+                triggerOnce={false}
               />
               <FeatureCard
                 title="FeedMap"
@@ -113,6 +114,7 @@ export default function HomePage() {
                 icon={MapPin}
                 color="#58B8B2"
                 delay={0.2}
+                triggerOnce={false}
               />
               <FeatureCard
                 title="VetNet"
@@ -120,6 +122,7 @@ export default function HomePage() {
                 icon={Stethoscope}
                 color="#A0DADC"
                 delay={0.3}
+                triggerOnce={false}
               />
               <FeatureCard
                 title="LawPaw"
@@ -127,6 +130,7 @@ export default function HomePage() {
                 icon={Scale}
                 color="#2B6670"
                 delay={0.4}
+                triggerOnce={false}
               />
               <FeatureCard
                 title="PawPortal"
@@ -134,23 +138,24 @@ export default function HomePage() {
                 icon={BarChart3}
                 color="#FFC49B"
                 delay={0.5}
+                triggerOnce={false}
               />
             </div>
           </div>
         </section>
 
         {/* Interactive Map Preview */}
-        <section className="py-20 relative bg-[#2B6670] section-wave-dark">
-          <div className="container mx-auto px-4">
-            <AnimatedSection className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Interactive Map</h2>
+        <section className="py-28 relative bg-[#2B6670] section-wave-dark">
+          <div className="container mx-auto px-6">
+            <AnimatedSection className="text-center mb-20" triggerOnce={false}>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Interactive Map</h2>
               <p className="max-w-2xl mx-auto text-[#A0DADC] text-lg">
                 Discover feeding zones, adoption centers, and vet clinics near you
               </p>
             </AnimatedSection>
 
-            <AnimatedSection delay={0.4}>
-              <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
+            <AnimatedSection delay={0.4} triggerOnce={false}>
+              <div className="relative h-[550px] rounded-3xl overflow-hidden shadow-2xl">
                 <div className="absolute inset-0 bg-[#1D4D55]">
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-full h-full bg-[#A0DADC]/10 relative">
@@ -212,17 +217,17 @@ export default function HomePage() {
         </section>
 
         {/* How It Works */}
-        <section id="how-it-works" className="py-20 relative">
+        <section id="how-it-works" className="py-28 relative">
           <div className="absolute inset-0 bg-gradient-to-b from-[#E0FFFF] to-[#A0DADC]/20 -z-10" />
-          <div className="container mx-auto px-4">
-            <AnimatedSection className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-[#2B6670] mb-4">How It Works</h2>
+          <div className="container mx-auto px-6">
+            <AnimatedSection className="text-center mb-20" triggerOnce={false}>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#2B6670] mb-6">How It Works</h2>
               <p className="max-w-2xl mx-auto text-[#7AD3D1] text-lg">
                 Join our community and start making a difference in just three simple steps
               </p>
             </AnimatedSection>
 
-            <div className="grid md:grid-cols-3 gap-8 relative">
+            <div className="grid md:grid-cols-3 gap-10 relative">
               <div className="absolute top-10 left-[25%] right-[25%] h-0.5 bg-[#A0DADC] hidden md:block" />
               <StepCard
                 step="1"
@@ -230,6 +235,7 @@ export default function HomePage() {
                 description="Create your account and set up your profile"
                 color="#F65075"
                 delay={0.1}
+                triggerOnce={false}
               />
               <StepCard
                 step="2"
@@ -237,6 +243,7 @@ export default function HomePage() {
                 description="Adopt, feed, report, or volunteer - choose your impact"
                 color="#58B8B2"
                 delay={0.3}
+                triggerOnce={false}
               />
               <StepCard
                 step="3"
@@ -244,58 +251,78 @@ export default function HomePage() {
                 description="See how your contributions are making a difference"
                 color="#2B6670"
                 delay={0.5}
+                triggerOnce={false}
               />
             </div>
           </div>
         </section>
 
         {/* Testimonials/Impact Section */}
-        <section id="impact" className="py-20 relative bg-[#2B6670] section-wave-dark">
-          <div className="container mx-auto px-4">
-            <AnimatedSection className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Impact Stories</h2>
+        <section id="impact" className="py-28 relative bg-[#2B6670] section-wave-dark">
+          <div className="container mx-auto px-6">
+            <AnimatedSection className="text-center mb-20" triggerOnce={false}>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Impact Stories</h2>
               <p className="max-w-2xl mx-auto text-[#A0DADC] text-lg">
                 See how PawVerse is transforming animal welfare across communities
               </p>
             </AnimatedSection>
 
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-3 gap-8">
               <TestimonialCard
                 name="Sarah Johnson"
                 role="Volunteer"
                 quote="PawVerse helped me connect with local shelters and organize feeding drives that have helped over 200 strays in my neighborhood."
                 delay={0.1}
+                triggerOnce={false}
               />
               <TestimonialCard
                 name="Dr. Michael Chen"
                 role="Veterinarian"
                 quote="As a vet, I've been able to provide emergency care to animals in need through the VetNet feature. It's revolutionized how we respond to cases."
                 delay={0.3}
+                triggerOnce={false}
               />
               <TestimonialCard
                 name="Happy Paws NGO"
                 role="Organization"
                 quote="The PawPortal dashboard has streamlined our operations and helped us increase adoptions by 40% in just three months."
                 delay={0.5}
+                triggerOnce={false}
               />
             </div>
           </div>
         </section>
 
-        {/* Call to Action */}
-        <section className="py-20 relative">
+        {/* Call to Action - Improved */}
+        <section className="py-28 relative">
           <div className="absolute inset-0 paw-pattern opacity-[0.05]" />
-          <div className="container mx-auto px-4">
-            <AnimatedSection>
-              <div className="rounded-3xl p-12 md:p-16 text-center relative overflow-hidden shadow-xl">
-                <div className="absolute inset-0 gradient-peach opacity-20" />
+          <div className="container mx-auto px-6">
+            <AnimatedSection triggerOnce={false}>
+              <div className="rounded-3xl p-16 md:p-20 text-center relative overflow-hidden shadow-xl">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#FFC49B]/30 to-[#F65075]/20" />
+                <div className="absolute inset-0 paw-pattern opacity-[0.05]" />
+
+                {/* Decorative elements */}
+                <div className="absolute top-10 left-10 w-20 h-20 rounded-full bg-[#A0DADC]/20"></div>
+                <div className="absolute bottom-10 right-10 w-16 h-16 rounded-full bg-[#F65075]/20"></div>
+                <div className="absolute top-1/4 right-1/4 w-12 h-12 rounded-full bg-[#2B6670]/10"></div>
+
                 <div className="relative z-10">
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.6 }}
+                    viewport={{ once: false }}
+                    className="mb-8"
+                  >
+                    <Heart className="h-16 w-16 text-[#F65075] mx-auto" />
+                  </motion.div>
                   <motion.h2
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    viewport={{ once: true }}
-                    className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#2B6670] mb-4"
+                    viewport={{ once: false }}
+                    className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#2B6670] mb-6"
                   >
                     Be the Voice They Don't Have
                   </motion.h2>
@@ -303,8 +330,8 @@ export default function HomePage() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.2 }}
-                    viewport={{ once: true }}
-                    className="max-w-2xl mx-auto text-[#7AD3D1] text-xl mb-8"
+                    viewport={{ once: false }}
+                    className="max-w-2xl mx-auto text-[#7AD3D1] text-xl mb-10"
                   >
                     Join thousands of animal lovers making a difference every day
                   </motion.p>
@@ -312,11 +339,21 @@ export default function HomePage() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.4 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: false }}
+                    className="flex flex-col sm:flex-row items-center justify-center gap-4"
                   >
-                    <Button className="bg-[#F65075] hover:bg-[#F65075]/90 text-white text-lg px-8 py-6 h-auto rounded-full shadow-lg hover:shadow-xl transition-all">
-                      Sign Up Now
+                    <Button
+                      asChild
+                      className="bg-[#F65075] hover:bg-[#F65075]/90 text-white text-lg px-8 py-6 h-auto rounded-full shadow-lg hover:shadow-xl transition-all"
+                    >
+                      <Link href="/signup">Join PawVerse Today</Link>
                     </Button>
+                    <p className="text-[#2B6670] font-medium">
+                      Already a member?{" "}
+                      <Link href="/login" className="text-[#F65075] hover:underline">
+                        Log in
+                      </Link>
+                    </p>
                   </motion.div>
                 </div>
               </div>
@@ -325,12 +362,12 @@ export default function HomePage() {
         </section>
 
         {/* Footer */}
-        <footer id="contact" className="bg-[#2B6670] text-white py-16 relative">
+        <footer id="contact" className="bg-[#2B6670] text-white py-20 relative">
           <div className="absolute inset-0 paw-pattern opacity-[0.03]" />
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="grid md:grid-cols-4 gap-8">
+          <div className="container mx-auto px-6 relative z-10">
+            <div className="grid md:grid-cols-4 gap-10">
               <div>
-                <div className="flex items-center gap-2 mb-4">
+                <div className="flex items-center gap-2 mb-6">
                   <div className="h-10 w-10 rounded-full bg-white flex items-center justify-center">
                     <Heart className="h-5 w-5 text-[#2B6670]" />
                   </div>
@@ -342,8 +379,8 @@ export default function HomePage() {
               </div>
 
               <div>
-                <h3 className="text-lg font-bold mb-4">Quick Links</h3>
-                <ul className="space-y-2">
+                <h3 className="text-lg font-bold mb-6">Quick Links</h3>
+                <ul className="space-y-3">
                   <li>
                     <Link href="#" className="text-[#A0DADC] hover:text-white transition-colors">
                       Home
@@ -368,8 +405,8 @@ export default function HomePage() {
               </div>
 
               <div>
-                <h3 className="text-lg font-bold mb-4">Contact</h3>
-                <ul className="space-y-2">
+                <h3 className="text-lg font-bold mb-6">Contact</h3>
+                <ul className="space-y-3">
                   <li className="flex items-center gap-2">
                     <Mail className="h-4 w-4 text-[#A0DADC]" />
                     <span>hello@pawverse.org</span>
@@ -382,7 +419,7 @@ export default function HomePage() {
               </div>
 
               <div>
-                <h3 className="text-lg font-bold mb-4">Follow Us</h3>
+                <h3 className="text-lg font-bold mb-6">Follow Us</h3>
                 <div className="flex gap-4">
                   <Link
                     href="#"
@@ -406,7 +443,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="border-t border-[#A0DADC]/20 mt-12 pt-8 text-center text-[#A0DADC]">
+            <div className="border-t border-[#A0DADC]/20 mt-16 pt-8 text-center text-[#A0DADC]">
               <p>© {new Date().getFullYear()} PawVerse. All rights reserved.</p>
             </div>
           </div>
