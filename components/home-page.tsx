@@ -228,31 +228,68 @@ export default function HomePage() {
             </AnimatedSection>
 
             <div className="grid md:grid-cols-3 gap-10 relative">
-              <div className="absolute top-10 left-[25%] right-[25%] h-0.5 bg-[#A0DADC] hidden md:block" />
-              <StepCard
-                step="1"
-                title="Sign Up"
-                description="Create your account and set up your profile"
-                color="#F65075"
-                delay={0.1}
-                triggerOnce={false}
+              <motion.div
+                className="absolute top-10 left-[25%] right-[75%] h-0.5 bg-[#A0DADC] hidden md:block"
+                initial={{ scaleX: 0, opacity: 0 }}
+                whileInView={{ scaleX: 1, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.8 }}
+                viewport={{ once: false }}
               />
-              <StepCard
-                step="2"
-                title="Take Action"
-                description="Adopt, feed, report, or volunteer - choose your impact"
-                color="#58B8B2"
-                delay={0.3}
-                triggerOnce={false}
+              <motion.div
+                className="absolute top-10 left-[50%] right-[25%] h-0.5 bg-[#A0DADC] hidden md:block"
+                initial={{ scaleX: 0, opacity: 0 }}
+                whileInView={{ scaleX: 1, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 1.6 }}
+                viewport={{ once: false }}
               />
-              <StepCard
-                step="3"
-                title="Track Impact"
-                description="See how your contributions are making a difference"
-                color="#2B6670"
-                delay={0.5}
-                triggerOnce={false}
-              />
+
+              <motion.div
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                viewport={{ once: false }}
+              >
+                <StepCard
+                  step="1"
+                  title="Sign Up"
+                  description="Create your account and set up your profile"
+                  color="#F65075"
+                  delay={0}
+                  triggerOnce={false}
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 1.1 }}
+                viewport={{ once: false }}
+              >
+                <StepCard
+                  step="2"
+                  title="Take Action"
+                  description="Adopt, feed, report, or volunteer - choose your impact"
+                  color="#58B8B2"
+                  delay={0}
+                  triggerOnce={false}
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 1.9 }}
+                viewport={{ once: false }}
+              >
+                <StepCard
+                  step="3"
+                  title="Track Impact"
+                  description="See how your contributions are making a difference"
+                  color="#2B6670"
+                  delay={0}
+                  triggerOnce={false}
+                />
+              </motion.div>
             </div>
           </div>
         </section>
