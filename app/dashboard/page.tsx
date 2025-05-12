@@ -4,7 +4,22 @@ import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { motion } from "framer-motion"
-import { Heart, Menu, X, User, LogOut, Home, MapPin, Stethoscope, Scale, BarChart3, Bell, Search } from "lucide-react"
+import {
+  Heart,
+  Menu,
+  X,
+  User,
+  LogOut,
+  Home,
+  MapPin,
+  Stethoscope,
+  Scale,
+  BarChart3,
+  Bell,
+  Search,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { PawMatch } from "@/components/dashboard/paw-match"
@@ -17,6 +32,7 @@ import { DashboardOverview } from "@/components/dashboard/dashboard-overview"
 export default function DashboardPage() {
   const router = useRouter()
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false)
   const [activeSection, setActiveSection] = useState("dashboard")
 
   const handleLogout = () => {
@@ -53,19 +69,28 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#E0FFFF]/50 flex">
-      {/* Sidebar - Desktop */}
-      <div className="hidden md:flex w-64 bg-white flex-col fixed h-full shadow-lg z-30">
-        <div className="p-6">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="h-10 w-10 rounded-full gradient-teal flex items-center justify-center">
+    <div className="min-h-screen bg-[#E0FFFF]/50 flex pet-emoji-pattern">
+      {/* Floating Sidebar - Desktop */}
+      <div
+        className={`hidden md:flex floating-sidebar fixed h-[90vh] my-[5vh] z-30 flex-col ${isSidebarCollapsed ? "collapsed w-16" : "w-64"}`}
+      >
+        <div className="p-6 flex items-center justify-between">
+          {!isSidebarCollapsed && (
+            <Link href="/" className="flex items-center gap-2">
+              <div className="h-10 w-10 rounded-full gradient-teal flex items-center justify-center">
+                <Heart className="h-5 w-5 text-white" />
+              </div>
+              <span className="text-2xl font-bold text-[#1A4A52]">PawVerse</span>
+            </Link>
+          )}
+          {isSidebarCollapsed && (
+            <div className="h-10 w-10 rounded-full gradient-teal flex items-center justify-center mx-auto">
               <Heart className="h-5 w-5 text-white" />
             </div>
-            <span className="text-2xl font-bold text-[#1A4A52]">PawVerse</span>
-          </Link>
+          )}
         </div>
 
-        <nav className="flex-1 px-4 py-6">
+        <nav className="flex-1 px-4 py-6 overflow-y-auto">
           <ul className="space-y-2">
             {navItems.map((item) => (
               <li key={item.id}>
@@ -78,7 +103,7 @@ export default function DashboardPage() {
                   }`}
                 >
                   <item.icon size={20} />
-                  {item.label}
+                  {!isSidebarCollapsed && item.label}
                 </button>
               </li>
             ))}
@@ -88,12 +113,17 @@ export default function DashboardPage() {
         <div className="p-4 border-t border-[#A0DADC]/30">
           <Button
             variant="ghost"
-            className="w-full justify-start text-[#F65075] hover:text-[#F65075]/90 hover:bg-[#F65075]/10"
+            className={`w-full justify-${isSidebarCollapsed ? "center" : "start"} text-[#F65075] hover:text-[#F65075]/90 hover:bg-[#F65075]/10`}
             onClick={handleLogout}
           >
-            <LogOut size={18} className="mr-2" />
-            Log Out
+            <LogOut size={18} className={isSidebarCollapsed ? "" : "mr-2"} />
+            {!isSidebarCollapsed && "Log Out"}
           </Button>
+        </div>
+
+        {/* Sidebar toggle button */}
+        <div className="sidebar-toggle" onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}>
+          {isSidebarCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
         </div>
       </div>
 
@@ -103,6 +133,7 @@ export default function DashboardPage() {
           initial={{ x: -300 }}
           animate={{ x: 0 }}
           exit={{ x: -300 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
           className="md:hidden fixed inset-0 z-50 flex"
         >
           <div className="w-64 bg-white h-full shadow-lg">
@@ -158,9 +189,9 @@ export default function DashboardPage() {
       )}
 
       {/* Main Content */}
-      <div className="flex-1 md:ml-64">
+      <div className={`flex-1 ${!isSidebarCollapsed ? "md:ml-64" : "md:ml-16"} transition-all duration-300`}>
         {/* Header */}
-        <header className="bg-white shadow-sm py-4 px-6 sticky top-0 z-20">
+        <header className="glass-card shadow-sm py-4 px-6 sticky top-0 z-20">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button className="md:hidden text-[#1A4A52]" onClick={() => setIsSidebarOpen(true)}>
@@ -176,7 +207,7 @@ export default function DashboardPage() {
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#7AD3D1]" size={18} />
                 <Input
                   placeholder="Search..."
-                  className="pl-10 w-64 border-[#A0DADC] focus:border-[#58B8B2] focus:ring-[#58B8B2]"
+                  className="pl-10 w-64 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring"
                 />
               </div>
 

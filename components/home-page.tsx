@@ -229,14 +229,14 @@ export default function HomePage() {
 
             <div className="grid md:grid-cols-3 gap-10 relative">
               <motion.div
-                className="absolute top-10 left-[25%] right-[75%] h-0.5 bg-[#A0DADC] hidden md:block"
+                className="absolute top-10 left-[calc(25%+1rem)] right-[calc(50%-1rem)] h-0.5 bg-[#A0DADC] hidden md:block"
                 initial={{ scaleX: 0, opacity: 0 }}
                 whileInView={{ scaleX: 1, opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.8 }}
                 viewport={{ once: false }}
               />
               <motion.div
-                className="absolute top-10 left-[50%] right-[25%] h-0.5 bg-[#A0DADC] hidden md:block"
+                className="absolute top-10 left-[calc(50%+1rem)] right-[calc(25%-1rem)] h-0.5 bg-[#A0DADC] hidden md:block"
                 initial={{ scaleX: 0, opacity: 0 }}
                 whileInView={{ scaleX: 1, opacity: 1 }}
                 transition={{ duration: 0.6, delay: 1.6 }}

@@ -64,7 +64,7 @@ export function AuthForm({ type }: AuthFormProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="bg-white rounded-2xl shadow-lg p-8"
+        className="glass-card rounded-2xl shadow-lg p-8"
       >
         <form onSubmit={handleSubmit} className="space-y-6">
           {type === "signup" && (
@@ -75,7 +75,7 @@ export function AuthForm({ type }: AuthFormProps) {
                 <Input
                   id="name"
                   placeholder="Enter your name"
-                  className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] focus:ring-[#58B8B2]"
+                  className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring"
                   required
                 />
               </div>
@@ -90,7 +90,7 @@ export function AuthForm({ type }: AuthFormProps) {
                 id="email"
                 type="email"
                 placeholder="Enter your email"
-                className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] focus:ring-[#58B8B2]"
+                className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring"
                 required
               />
             </div>
@@ -111,7 +111,7 @@ export function AuthForm({ type }: AuthFormProps) {
                 id="password"
                 type="password"
                 placeholder={type === "login" ? "Enter your password" : "Create a password"}
-                className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] focus:ring-[#58B8B2]"
+                className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring"
                 required
               />
             </div>

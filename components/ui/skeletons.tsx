@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card"
 
 export function AnimalCardSkeleton() {
   return (
-    <Card className="overflow-hidden h-full border-none shadow-md">
+    <Card className="overflow-hidden h-full border-none glass-card shadow-md">
       <div className="relative h-48 bg-muted">
         <Skeleton className="h-full w-full" />
       </div>
@@ -27,7 +27,7 @@ export function AnimalCardSkeleton() {
 
 export function VetCardSkeleton() {
   return (
-    <Card className="border-none shadow-md">
+    <Card className="border-none glass-card shadow-md">
       <CardContent className="p-6">
         <div className="flex flex-col md:flex-row gap-6">
           <div className="md:w-1/4">
@@ -61,7 +61,7 @@ export function VetCardSkeleton() {
 
 export function CampaignCardSkeleton() {
   return (
-    <Card className="border-none shadow-md h-full">
+    <Card className="border-none glass-card shadow-md h-full">
       <CardContent className="p-6 h-full flex flex-col">
         <div className="flex justify-between items-start mb-2">
           <Skeleton className="h-6 w-40" />
@@ -93,7 +93,7 @@ export function CampaignCardSkeleton() {
 
 export function StatCardSkeleton() {
   return (
-    <Card className="border-none shadow-md">
+    <Card className="border-none glass-card shadow-md">
       <CardContent className="p-6">
         <div className="flex justify-between items-start mb-4">
           <Skeleton className="w-12 h-12 rounded-full" />

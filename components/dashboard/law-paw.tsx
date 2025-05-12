@@ -114,7 +114,7 @@ export function LawPaw() {
             transition={{ duration: 0.5 }}
             className="grid md:grid-cols-2 gap-8"
           >
-            <Card className="border-none shadow-md">
+            <Card className="border-none glass-card shadow-md">
               <CardContent className="p-6">
                 <div className="mb-6">
                   <h3 className="text-xl font-bold text-[#2B6670] mb-2">Report Animal Abuse</h3>
@@ -232,7 +232,7 @@ export function LawPaw() {
               </CardContent>
             </Card>
 
-            <Card className="border-none shadow-md">
+            <Card className="border-none glass-card shadow-md">
               <CardContent className="p-6">
                 <div className="mb-6">
                   <h3 className="text-xl font-bold text-[#2B6670] mb-2">Reporting Guidelines</h3>
@@ -311,7 +311,7 @@ export function LawPaw() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="bg-white rounded-xl shadow-md p-6"
+            className="glass-card rounded-xl shadow-md p-6"
           >
             <div className="mb-6">
               <h3 className="text-xl font-bold text-[#2B6670] mb-2">Animal Protection Laws</h3>

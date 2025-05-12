@@ -127,14 +127,14 @@ export function VetNet() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.3 }}
-        className="bg-white rounded-xl shadow-md p-6 mb-8"
+        className="glass-card rounded-xl shadow-md p-6 mb-8"
       >
         <div className="grid md:grid-cols-3 gap-4 mb-4">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#7AD3D1]" size={18} />
             <Input
               placeholder="Search vets or clinics..."
-              className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] focus:ring-[#58B8B2]"
+              className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring"
               value={filters.searchTerm}
               onChange={handleSearchChange}
             />
@@ -180,7 +180,7 @@ export function VetNet() {
             ))
           : filteredVets.map((vet) => (
               <motion.div key={vet.id} variants={item} whileHover={{ y: -5 }}>
-                <Card className="border-none shadow-md hover:shadow-lg transition-all duration-300">
+                <Card className="border-none glass-card shadow-md hover:shadow-lg transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="flex flex-col md:flex-row gap-6">
                       <div className="md:w-1/4">
@@ -202,7 +202,7 @@ export function VetNet() {
                             <span className="text-sm text-[#1A4A52] ml-1">{vet.rating}</span>
                           </div>
 
-                          <p className="text-xs text-[#2B6670]">{vet.reviews} reviews</p>
+                          <p className="text-xs text-[#2B6670]">{vet.reviews}</p>
                         </div>
                       </div>
 

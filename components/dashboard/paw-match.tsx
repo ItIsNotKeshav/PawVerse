@@ -112,14 +112,14 @@ export function PawMatch() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.3 }}
-        className="bg-white rounded-xl shadow-md p-6 mb-8"
+        className="glass-card rounded-xl shadow-md p-6 mb-8"
       >
         <div className="grid md:grid-cols-3 gap-4">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#7AD3D1]" size={18} />
             <Input
               placeholder="Search by name, breed, location..."
-              className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] focus:ring-[#58B8B2]"
+              className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring"
               value={filters.searchTerm}
               onChange={handleSearchChange}
             />
@@ -169,7 +169,7 @@ export function PawMatch() {
             ))
           : filteredAnimals.map((animal) => (
               <motion.div key={animal.id} variants={item} whileHover={{ y: -5 }} className="h-full">
-                <Card className="overflow-hidden h-full border-none shadow-md hover:shadow-lg transition-all duration-300">
+                <Card className="overflow-hidden h-full border-none glass-card shadow-md hover:shadow-lg transition-all duration-300">
                   <div className="relative h-48">
                     <Image src={animal.image || "/placeholder.svg"} alt={animal.name} fill className="object-cover" />
                     <div className="absolute top-3 right-3">

@@ -148,7 +148,7 @@ export function PawPortal() {
       >
         {stats.map((stat) => (
           <motion.div key={stat.id} variants={item} whileHover={{ y: -5 }}>
-            <Card className="border-none shadow-md hover:shadow-lg transition-all duration-300">
+            <Card className="border-none glass-card shadow-md hover:shadow-lg transition-all duration-300">
               <CardContent className="p-6">
                 <div className="flex justify-between items-start mb-4">
                   <div
@@ -171,7 +171,7 @@ export function PawPortal() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.3 }}
-        className="bg-white rounded-xl shadow-md p-6 mb-8"
+        className="glass-card rounded-xl shadow-md p-6 mb-8"
       >
         <Tabs defaultValue="campaigns">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
@@ -185,7 +185,7 @@ export function PawPortal() {
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#7AD3D1]" size={18} />
                 <Input
                   placeholder="Search..."
-                  className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] focus:ring-[#58B8B2]"
+                  className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
@@ -222,7 +222,7 @@ export function PawPortal() {
                   transition={{ duration: 0.5 }}
                   whileHover={{ y: -5 }}
                 >
-                  <Card className="border-none shadow-md hover:shadow-lg transition-all duration-300 h-full">
+                  <Card className="border-none glass-card shadow-md hover:shadow-lg transition-all duration-300 h-full">
                     <CardContent className="p-6 h-full flex flex-col">
                       <div className="flex justify-between items-start mb-2">
                         <h3 className="text-lg font-bold text-[#2B6670]">{campaign.name}</h3>

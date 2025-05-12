@@ -77,7 +77,7 @@ export function DashboardOverview({ onNavigate }: DashboardOverviewProps) {
                 transition={{ duration: 0.5, delay: stat.id * 0.1 }}
                 whileHover={{ y: -5 }}
               >
-                <div className="bg-white rounded-xl shadow-md p-6 h-full">
+                <div className="glass-card rounded-xl shadow-md p-6 h-full">
                   <div className="flex justify-between items-start mb-4">
                     <div
                       className="w-12 h-12 rounded-full flex items-center justify-center"
@@ -107,7 +107,7 @@ export function DashboardOverview({ onNavigate }: DashboardOverviewProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.4 }}
       >
-        <div className="bg-white rounded-xl shadow-md p-6 mb-8">
+        <div className="glass-card rounded-xl shadow-md p-6 mb-8">
           <h3 className="text-xl font-bold text-[#1A4A52] mb-4">Your Impact</h3>
           <p className="text-[#2B6670] mb-6">Track your contributions to animal welfare</p>
 
