@@ -1,22 +1,22 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import Link from "next/link"
-import { motion, AnimatePresence } from "framer-motion"
-import { Button } from "@/components/ui/button"
-import { Heart, Menu, X } from "lucide-react"
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Heart, Menu, X } from "lucide-react";
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+      setIsScrolled(window.scrollY > 10);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const navLinks = [
     { name: "Home", href: "#" },
@@ -24,7 +24,7 @@ export function Navbar() {
     { name: "How It Works", href: "#how-it-works" },
     { name: "Impact", href: "#impact" },
     { name: "Contact", href: "#contact" },
-  ]
+  ];
 
   return (
     <header
@@ -55,8 +55,11 @@ export function Navbar() {
           </nav>
 
           <div className="hidden md:flex items-center">
-            <Button asChild className="bg-[#F65075] hover:bg-[#F65075]/90 text-white rounded-full px-6">
-              <Link href="/login">Log In</Link>
+            <Button
+              asChild
+              className="bg-[#F65075] hover:bg-[#F65075]/90 text-white rounded-full px-6"
+            >
+              <Link href="/auth">Log In</Link>
             </Button>
           </div>
 
@@ -93,8 +96,11 @@ export function Navbar() {
                   </Link>
                 ))}
                 <div className="mt-4">
-                  <Button asChild className="bg-[#F65075] hover:bg-[#F65075]/90 text-white w-full rounded-full">
-                    <Link href="/login">Log In</Link>
+                  <Button
+                    asChild
+                    className="bg-[#F65075] hover:bg-[#F65075]/90 text-white w-full rounded-full"
+                  >
+                    <Link href="/auth">Log In</Link>
                   </Button>
                 </div>
               </nav>
@@ -103,5 +109,5 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </header>
-  )
+  );
 }
