@@ -25,7 +25,7 @@ import { TestimonialCard } from "@/components/testimonial-card";
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-[#F0FFFF] text-[#2B6670] overflow-hidden">
+    <div className="relative min-h-screen bg-[#F0FFFF] text-[#2B6670] overflow-hidden ">
       {/* Paw print background pattern */}
       <div className="absolute inset-0 z-0 paw-pattern opacity-[0.05]" />
 
@@ -71,12 +71,12 @@ export default function HomePage() {
                 transition={{ duration: 0.5, delay: 0.8 }}
                 className="flex flex-wrap gap-4 pt-4"
               >
-                <Button className="bg-[#2B6670] hover:bg-[#2B6670]/90 text-white rounded-full px-6 py-3 h-auto text-lg shadow-md hover:shadow-lg transition-all">
+                <Button className="bg-[#2B6670] hover:bg-[#2B6670]/90 text-white rounded-full px-6 py-3 h-auto text-lg shadow-md hover:shadow-lg transition-all transition-all duration-300 ease-in-out">
                   Join the Movement
                 </Button>
                 <Button
                   variant="outline"
-                  className="border-[#58B8B2] text-[#58B8B2] hover:bg-[#58B8B2]/10 rounded-full px-6 py-3 h-auto text-lg"
+                  className="border-[#58B8B2] text-[#58B8B2] hover:bg-[#58B8B2]/10 hover:text-teal-600 rounded-full px-6 py-3 h-auto text-lg transition-all duration-300 ease-in-out "
                 >
                   Explore Features
                 </Button>
