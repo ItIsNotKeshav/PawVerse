@@ -31,6 +31,7 @@ import { VetNet } from "@/components/dashboard/vet-net";
 import { LawPaw } from "@/components/dashboard/law-paw";
 import { PawPortal } from "@/components/dashboard/paw-portal";
 import { DashboardOverview } from "@/components/dashboard/dashboard-overview";
+import ApplicationsPage from "./approvals/page";
 import { useUserStore } from "@/store/userStore";
 
 // Dummy notifications data
@@ -83,7 +84,7 @@ export default function DashboardPage() {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [activeSection, setActiveSection] = useState("dashboard");
   const [unreadNotifications, setUnreadNotifications] = useState(
-    notifications.filter((n) => !n.read).length
+    notifications.filter((n) => !n.read).length,
   );
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const notificationsRef = useRef<HTMLDivElement>(null);
@@ -133,6 +134,7 @@ export default function DashboardPage() {
     { id: "vetnet", label: "VetNet", icon: Stethoscope },
     { id: "lawpaw", label: "LawPaw", icon: Scale },
     { id: "pawportal", label: "PawPortal", icon: BarChart3 },
+    { id: "approvals", label: "Approval", icon: Check },
   ];
 
   const renderActiveSection = () => {
@@ -147,6 +149,8 @@ export default function DashboardPage() {
         return <LawPaw />;
       case "pawportal":
         return <PawPortal />;
+      case "approvals":
+        return <ApplicationsPage />;
       default:
         return <DashboardOverview onNavigate={setActiveSection} />;
     }
@@ -168,7 +172,6 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-[#F0FFFF]/50 flex pet-emoji-pattern">
       {/* Floating Sidebar Toggle Button - Always visible */}
-      
 
       {/* Floating Sidebar - Desktop */}
       <div
