@@ -19,10 +19,22 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { AnimalCardSkeleton } from "@/components/ui/skeletons";
 import { AddAnimalForm } from "@/components/dashboard/add-animal-form";
-import { animals } from "@/data/paw-match";
-import type { Animal, AnimalFilters } from "@/types/paw-match";
+import type { AnimalFilters } from "@/types/paw-match";
 import type { LoadingState } from "@/types/common";
-
+import { toast } from "sonner";
+import { supabase } from "@/lib/supabseclient";
+interface Animal {
+  id: string;
+  name: string;
+  breed: string;
+  age: number;
+  status: string;
+  image?: string;
+  description?: string;
+  location: string;
+  health?: string;
+  type?: string;
+}
 export function PawMatch() {
   const [filters, setFilters] = useState<AnimalFilters>({
     searchTerm: "",
@@ -32,9 +44,49 @@ export function PawMatch() {
   const [filteredAnimals, setFilteredAnimals] = useState<Animal[]>([]);
   const [loadingState, setLoadingState] = useState<LoadingState>("loading");
   const [showAddForm, setShowAddForm] = useState(false);
+  const [animals, setAnimals] = useState<Animal[]>([]);
 
   useEffect(() => {
-    // Simulate API call
+    const gettingPetData = async () => {
+      try {
+        const { data: allPets, error: error } = await supabase
+          .from("pets")
+          .select("*");
+
+        console.log(allPets);
+        if (allPets) {
+          const mappedPets = allPets?.map((pet) => ({
+            id: pet.id?.toString() || 0, // Fallback if id is missing
+            name: pet.name || "Unnamed",
+            breed: pet.breed || "Unknown Breed",
+            age: pet.age || 0,
+            status: pet.status || "Available",
+            image: pet.image || "/placeholder.svg",
+            description: pet.description || "",
+            location: pet.location || "Unknown",
+            health: pet.health || "",
+            type: pet.type || "dog",
+          }));
+          console.log("here is mapepd pets");
+          console.log(mappedPets);
+          setAnimals(mappedPets);
+        }
+      } catch (Err) {
+        toast(`Error fetching data! ${Err}`, {
+          style: {
+            color: "red",
+          },
+        });
+      } finally {
+        setLoadingState("success");
+      }
+    };
+    gettingPetData();
+  }, []);
+
+  useEffect(() => {
+    if (animals.length === 0) return;
+
     const timer = setTimeout(() => {
       const filtered = animals.filter((animal) => {
         const matchesSearch =
@@ -50,6 +102,7 @@ export function PawMatch() {
 
         const matchesType =
           filters.animalType === "all" || animal.type === filters.animalType;
+
         const matchesStatus =
           filters.status === "all" ||
           (filters.status === "available" && animal.status === "Available") ||
@@ -60,10 +113,10 @@ export function PawMatch() {
 
       setFilteredAnimals(filtered);
       setLoadingState("success");
-    }, 1000);
+    }, 500); // reduced delay for better UX
 
     return () => clearTimeout(timer);
-  }, [filters]);
+  }, [filters, animals]); // 👈 added `animals` here
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setLoadingState("loading");
