@@ -78,17 +78,17 @@ export default function HomePage() {
               className="relative h-[450px] rounded-3xl overflow-hidden shadow-xl"
             >
               <Image
-                src="/placeholder.svg?height=450&width=550"
+                src="/petsImage.png"
                 alt="Happy animals and caretakers"
                 fill
-                className="object-cover"
+                className="object-cover "
               />
             </motion.div>
           </div>
         </section>
 
         {/* About PawVerse */}
-        <section id="features" className="py-28 relative section-wave">
+        <section id="features" className="py-28 relative ">
           <div className="absolute inset-0 bg-gradient-to-b from-[#F0FFFF] to-[#A0DADC]/20 -z-10" />
           <div className="container mx-auto px-6">
             <AnimatedSection className="text-center mb-20" triggerOnce={false}>
@@ -336,7 +336,7 @@ export default function HomePage() {
           <div className="container mx-auto px-6">
             <AnimatedSection triggerOnce={false}>
               <div className="rounded-3xl p-16 md:p-20 text-center relative overflow-hidden shadow-xl">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#FFC49B]/30 to-[#F65075]/20" />
+                <div className="absolute inset-0 bg-pink-100" />
                 <div className="absolute inset-0 paw-pattern opacity-[0.05]" />
 
                 {/* Decorative elements */}
@@ -368,7 +368,7 @@ export default function HomePage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.2 }}
                     viewport={{ once: false }}
-                    className="max-w-2xl mx-auto text-[#7AD3D1] text-xl mb-10"
+                    className="max-w-2xl mx-auto text-[#41838f] text-xl mb-10"
                   >
                     Join thousands of animal lovers making a difference every day
                   </motion.p>
