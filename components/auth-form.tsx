@@ -64,7 +64,7 @@ export function AuthForm({ type }: AuthFormProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="glass-card rounded-2xl shadow-lg p-8"
+        className="glass-card rounded-2xl shadow-lg p-10"
       >
         <form onSubmit={handleSubmit} className="space-y-6">
           {type === "signup" && (
@@ -75,7 +75,7 @@ export function AuthForm({ type }: AuthFormProps) {
                 <Input
                   id="name"
                   placeholder="Enter your name"
-                  className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring"
+                  className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring py-6"
                   required
                 />
               </div>
@@ -90,7 +90,7 @@ export function AuthForm({ type }: AuthFormProps) {
                 id="email"
                 type="email"
                 placeholder="Enter your email"
-                className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring"
+                className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring py-6"
                 required
               />
             </div>
@@ -111,7 +111,7 @@ export function AuthForm({ type }: AuthFormProps) {
                 id="password"
                 type="password"
                 placeholder={type === "login" ? "Enter your password" : "Create a password"}
-                className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring"
+                className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring py-6"
                 required
               />
             </div>
@@ -119,7 +119,7 @@ export function AuthForm({ type }: AuthFormProps) {
 
           <Button
             type="submit"
-            className="w-full bg-[#F65075] hover:bg-[#F65075]/90 text-white rounded-full py-6 h-auto"
+            className="w-full bg-[#F65075] hover:bg-[#F65075]/90 text-white rounded-full py-3 h-auto"
             disabled={isLoading}
           >
             {isLoading ? (
@@ -150,7 +150,7 @@ export function AuthForm({ type }: AuthFormProps) {
             type="button"
             variant="outline"
             onClick={handleGoogleAuth}
-            className="w-full mt-4 border-[#A0DADC] text-[#2B6670] hover:bg-[#A0DADC]/10 rounded-full py-6 h-auto"
+            className="w-full mt-4 border-[#A0DADC] text-[#2B6670] hover:bg-[#A0DADC]/10 rounded-full py-3 h-auto"
             disabled={isLoading}
           >
             <svg className="mr-2 h-5 w-5" viewBox="0 0 24 24">

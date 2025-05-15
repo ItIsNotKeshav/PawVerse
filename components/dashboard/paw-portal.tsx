@@ -11,6 +11,17 @@ import { Progress } from "@/components/ui/progress"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
+// Convert to Indian currency format (₹)
+const formatIndianCurrency = (amount: number) => {
+  const formatter = new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  })
+  return formatter.format(amount)
+}
+
 const campaigns = [
   {
     id: 1,
@@ -18,8 +29,8 @@ const campaigns = [
     description: "Providing shelter and warmth for stray animals during winter",
     startDate: "2023-11-01",
     endDate: "2023-12-31",
-    goal: 10000,
-    raised: 7500,
+    goal: 800000,
+    raised: 600000,
     volunteers: 12,
     status: "active",
   },
@@ -29,8 +40,8 @@ const campaigns = [
     description: "Free vaccinations for pets in low-income neighborhoods",
     startDate: "2023-10-15",
     endDate: "2023-11-15",
-    goal: 5000,
-    raised: 5000,
+    goal: 400000,
+    raised: 400000,
     volunteers: 8,
     status: "completed",
   },
@@ -40,8 +51,8 @@ const campaigns = [
     description: "Reducing pet overpopulation through free spay/neuter services",
     startDate: "2023-12-01",
     endDate: "2024-02-28",
-    goal: 15000,
-    raised: 3000,
+    goal: 1200000,
+    raised: 240000,
     volunteers: 5,
     status: "active",
   },
@@ -51,8 +62,8 @@ const campaigns = [
     description: "Providing pet food to families in need",
     startDate: "2023-09-01",
     endDate: "2023-12-31",
-    goal: 8000,
-    raised: 6000,
+    goal: 640000,
+    raised: 480000,
     volunteers: 10,
     status: "active",
   },
@@ -71,7 +82,7 @@ const stats = [
   { id: 1, name: "Active Campaigns", value: 3, icon: Calendar, color: "#58B8B2" },
   { id: 2, name: "Total Volunteers", value: 25, icon: Users, color: "#F65075" },
   { id: 3, name: "Animals Helped", value: 342, icon: Heart, color: "#FFC49B" },
-  { id: 4, name: "Funds Raised", value: "$16,500", icon: BarChart3, color: "#2B6670" },
+  { id: 4, name: "Funds Raised", value: "₹13,20,000", icon: BarChart3, color: "#2B6670" },
 ]
 
 export function PawPortal() {
@@ -205,7 +216,7 @@ export function PawPortal() {
                 </Select>
               </div>
 
-              <Button className="bg-[#F65075] hover:bg-[#F65075]/90 text-white rounded-full">
+              <Button className="bg-[#F65075] hover:bg-[#F65075]/90 text-white rounded-full px-4 py-2">
                 <Plus size={16} className="mr-2" />
                 New Campaign
               </Button>
@@ -238,7 +249,7 @@ export function PawPortal() {
                           <div className="flex justify-between items-center mb-1">
                             <span className="text-xs text-[#7AD3D1]">Fundraising Goal</span>
                             <span className="text-xs font-medium text-[#2B6670]">
-                              ${campaign.raised.toLocaleString()} / ${campaign.goal.toLocaleString()}
+                              {formatIndianCurrency(campaign.raised)} / {formatIndianCurrency(campaign.goal)}
                             </span>
                           </div>
                           <Progress
@@ -267,12 +278,12 @@ export function PawPortal() {
                       </div>
 
                       <div className="flex gap-2">
-                        <Button className="flex-1 bg-[#F65075] hover:bg-[#F65075]/90 text-white text-sm rounded-full">
+                        <Button className="flex-1 bg-[#F65075] hover:bg-[#F65075]/90 text-white text-sm rounded-full px-4 py-2">
                           Manage
                         </Button>
                         <Button
                           variant="outline"
-                          className="flex-1 border-[#A0DADC] text-[#58B8B2] hover:bg-[#A0DADC]/10 text-sm rounded-full"
+                          className="flex-1 border-[#A0DADC] text-[#58B8B2] hover:bg-[#2B6670]/10 text-sm rounded-full px-4 py-2"
                         >
                           Reports
                         </Button>
@@ -289,12 +300,12 @@ export function PawPortal() {
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-[#A0DADC]/30">
-                    <th className="text-left py-3 px-4 text-[#2B6670] font-medium">Name</th>
-                    <th className="text-left py-3 px-4 text-[#2B6670] font-medium">Role</th>
-                    <th className="text-left py-3 px-4 text-[#2B6670] font-medium">Status</th>
-                    <th className="text-left py-3 px-4 text-[#2B6670] font-medium">Campaigns</th>
-                    <th className="text-left py-3 px-4 text-[#2B6670] font-medium">Hours</th>
-                    <th className="text-left py-3 px-4 text-[#2B6670] font-medium">Actions</th>
+                    <th className="text-left py-3 px-4 text-[#1A4A52] font-medium">Name</th>
+                    <th className="text-left py-3 px-4 text-[#1A4A52] font-medium">Role</th>
+                    <th className="text-left py-3 px-4 text-[#1A4A52] font-medium">Status</th>
+                    <th className="text-left py-3 px-4 text-[#1A4A52] font-medium">Campaigns</th>
+                    <th className="text-left py-3 px-4 text-[#1A4A52] font-medium">Hours</th>
+                    <th className="text-left py-3 px-4 text-[#1A4A52] font-medium">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -306,8 +317,8 @@ export function PawPortal() {
                       transition={{ duration: 0.3, delay: index * 0.05 }}
                       className="border-b border-[#A0DADC]/30 hover:bg-[#E0FFFF]/30"
                     >
-                      <td className="py-3 px-4 text-[#2B6670] font-medium">{volunteer.name}</td>
-                      <td className="py-3 px-4 text-[#7AD3D1]">{volunteer.role}</td>
+                      <td className="py-3 px-4 text-[#1A4A52] font-medium">{volunteer.name}</td>
+                      <td className="py-3 px-4 text-[#2B6670]">{volunteer.role}</td>
                       <td className="py-3 px-4">
                         <Badge className={volunteer.status === "Active" ? "bg-[#58B8B2]" : "bg-[#FFC49B]"}>
                           {volunteer.status}
@@ -319,16 +330,16 @@ export function PawPortal() {
                         <div className="flex gap-2">
                           <Button
                             size="sm"
-                            variant="outline"
-                            className="border-[#A0DADC] text-[#58B8B2] hover:bg-[#A0DADC]/10 text-xs rounded-full"
-                          >
-                            Profile
-                          </Button>
-                          <Button
-                            size="sm"
                             className="bg-[#F65075] hover:bg-[#F65075]/90 text-white text-xs rounded-full"
                           >
                             Assign
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="border-[#A0DADC] text-[#2B6670] hover:bg-[#2B6670]/10 text-xs rounded-full"
+                          >
+                            Profile
                           </Button>
                         </div>
                       </td>

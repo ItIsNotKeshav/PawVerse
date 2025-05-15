@@ -14,7 +14,7 @@ import { TestimonialCard } from "@/components/testimonial-card"
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-[#E0FFFF] text-[#2B6670] overflow-hidden">
+    <div className="relative min-h-screen bg-[#F0FFFF] text-[#2B6670] overflow-hidden">
       {/* Paw print background pattern */}
       <div className="absolute inset-0 z-0 paw-pattern opacity-[0.05]" />
 
@@ -60,12 +60,12 @@ export default function HomePage() {
                 transition={{ duration: 0.5, delay: 0.8 }}
                 className="flex flex-wrap gap-4 pt-4"
               >
-                <Button className="bg-[#2B6670] hover:bg-[#2B6670]/90 text-white rounded-full px-8 py-6 h-auto text-lg shadow-md hover:shadow-lg transition-all">
+                <Button className="bg-[#2B6670] hover:bg-[#2B6670]/90 text-white rounded-full px-6 py-3 h-auto text-lg shadow-md hover:shadow-lg transition-all">
                   Join the Movement
                 </Button>
                 <Button
                   variant="outline"
-                  className="border-[#58B8B2] text-[#58B8B2] hover:bg-[#58B8B2]/10 rounded-full px-8 py-6 h-auto text-lg"
+                  className="border-[#58B8B2] text-[#58B8B2] hover:bg-[#58B8B2]/10 rounded-full px-6 py-3 h-auto text-lg"
                 >
                   Explore Features
                 </Button>
@@ -89,7 +89,7 @@ export default function HomePage() {
 
         {/* About PawVerse */}
         <section id="features" className="py-28 relative section-wave">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#E0FFFF] to-[#A0DADC]/20 -z-10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#F0FFFF] to-[#A0DADC]/20 -z-10" />
           <div className="container mx-auto px-6">
             <AnimatedSection className="text-center mb-20" triggerOnce={false}>
               <h2 className="text-3xl md:text-4xl font-bold text-[#2B6670] mb-6">About PawVerse</h2>
@@ -201,13 +201,13 @@ export default function HomePage() {
                         <h3 className="font-bold">Adoption Center</h3>
                       </div>
                       <p className="text-sm text-[#2B6670]/80">Happy Paws Shelter</p>
-                      <p className="text-xs text-[#7AD3D1]">2.3 miles away</p>
+                      <p className="text-xs text-[#7AD3D1]">3.7 km away</p>
                     </div>
                   </Card>
                 </div>
 
                 <div className="absolute bottom-8 right-8">
-                  <Button className="bg-white text-[#2B6670] hover:bg-white/90 rounded-full px-6 shadow-lg">
+                  <Button className="bg-white text-[#2B6670] hover:bg-white/90 rounded-full px-6 py-2 shadow-lg">
                     Open Full Map
                   </Button>
                 </div>
@@ -218,7 +218,7 @@ export default function HomePage() {
 
         {/* How It Works */}
         <section id="how-it-works" className="py-28 relative">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#E0FFFF] to-[#A0DADC]/20 -z-10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#F0FFFF] to-[#A0DADC]/20 -z-10" />
           <div className="container mx-auto px-6">
             <AnimatedSection className="text-center mb-20" triggerOnce={false}>
               <h2 className="text-3xl md:text-4xl font-bold text-[#2B6670] mb-6">How It Works</h2>
@@ -381,7 +381,7 @@ export default function HomePage() {
                   >
                     <Button
                       asChild
-                      className="bg-[#F65075] hover:bg-[#F65075]/90 text-white text-lg px-8 py-6 h-auto rounded-full shadow-lg hover:shadow-xl transition-all"
+                      className="bg-[#F65075] hover:bg-[#F65075]/90 text-white text-lg px-6 py-3 h-auto rounded-full shadow-lg hover:shadow-xl transition-all"
                     >
                       <Link href="/signup">Join PawVerse Today</Link>
                     </Button>
@@ -450,7 +450,7 @@ export default function HomePage() {
                   </li>
                   <li className="flex items-center gap-2">
                     <Phone className="h-4 w-4 text-[#A0DADC]" />
-                    <span>+1 (555) 123-4567</span>
+                    <span>+91 98765 43210</span>
                   </li>
                 </ul>
               </div>

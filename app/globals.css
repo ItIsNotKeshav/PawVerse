@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 180 100% 94%;
+    --background: 180 100% 97%;
     --foreground: 187 30% 30%;
 
     --card: 0 0% 100%;
@@ -14,7 +14,7 @@
     --popover-foreground: 187 30% 30%;
 
     --primary: 187 30% 30%;
-    --primary-foreground: 180 100% 94%;
+    --primary-foreground: 180 100% 97%;
 
     --secondary: 187 45% 65%;
     --secondary-foreground: 187 30% 30%;
@@ -44,10 +44,6 @@
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
-}
-
-.font-instrument-sans {
-  font-family: "Instrument Sans", sans-serif;
 }
 
 .gradient-teal {
@@ -132,26 +128,20 @@
   background-color: white;
   border-radius: 0 1rem 1rem 0;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1.0);
 }
 
-.floating-sidebar.collapsed {
-  transform: translateX(-100%);
+/* Custom button hover states */
+.border-[#A0DADC].text-[#2B6670]:hover,
+.border-[#A0DADC].text-[#58B8B2]:hover,
+.border-[#A0DADC].hover\:bg-[#A0DADC\/10] {
+  background-color: rgba(43, 102, 112, 0.1) !important;
+  color: #2b6670 !important;
 }
 
-.sidebar-toggle {
-  position: absolute;
-  right: -12px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 24px;
-  height: 50px;
-  background-color: white;
-  border-radius: 0 0.5rem 0.5rem 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 4px 0 10px -3px rgba(0, 0, 0, 0.1);
-  cursor: pointer;
-  z-index: 10;
+/* Fix button hover states for all teal buttons */
+button[class*="border-[#A0DADC]"]:hover,
+a[class*="border-[#A0DADC]"]:hover {
+  background-color: rgba(43, 102, 112, 0.1) !important;
+  color: #2b6670 !important;
 }
