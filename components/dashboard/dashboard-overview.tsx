@@ -1,27 +1,27 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
-import { Heart, MapPin, Stethoscope } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { StatCardSkeleton } from "@/components/ui/skeletons"
-import type { LoadingState } from "@/types/common"
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { Heart, MapPin, Stethoscope } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { StatCardSkeleton } from "@/components/ui/skeletons";
+import type { LoadingState } from "@/types/common";
 
 interface DashboardOverviewProps {
-  onNavigate: (section: string) => void
+  onNavigate: (section: string) => void;
 }
 
 export function DashboardOverview({ onNavigate }: DashboardOverviewProps) {
-  const [loadingState, setLoadingState] = useState<LoadingState>("loading")
+  const [loadingState, setLoadingState] = useState<LoadingState>("loading");
 
   useEffect(() => {
     // Simulate API call
     const timer = setTimeout(() => {
-      setLoadingState("success")
-    }, 1000)
+      setLoadingState("success");
+    }, 1000);
 
-    return () => clearTimeout(timer)
-  }, [])
+    return () => clearTimeout(timer);
+  }, []);
 
   const stats = [
     {
@@ -51,24 +51,30 @@ export function DashboardOverview({ onNavigate }: DashboardOverviewProps) {
       description: "For emergency care",
       section: "vetnet",
     },
-  ]
+  ];
 
   const navItems = [
     { id: "pawmatch", label: "PawMatch", icon: Heart, color: "#F65075" },
     { id: "feedmap", label: "FeedMap", icon: MapPin, color: "#58B8B2" },
     { id: "vetnet", label: "VetNet", icon: Stethoscope, color: "#FFC49B" },
-  ]
+  ];
 
   return (
     <div>
       <div className="mb-8">
-        <h2 className="text-2xl font-bold text-[#1A4A52] mb-2">Welcome back, Animal Lover!</h2>
-        <p className="text-[#2B6670]">Here's what's happening in your PawVerse community today.</p>
+        <h2 className="text-2xl font-bold text-[#1A4A52] mb-2">
+          Welcome back, Animal Lover!
+        </h2>
+        <p className="text-[#2B6670]">
+          Here's what's happening in your PawVerse community today.
+        </p>
       </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
         {loadingState === "loading"
-          ? Array.from({ length: 3 }).map((_, index) => <StatCardSkeleton key={`skeleton-${index}`} />)
+          ? Array.from({ length: 3 }).map((_, index) => (
+              <StatCardSkeleton key={`skeleton-${index}`} />
+            ))
           : stats.map((stat) => (
               <motion.div
                 key={stat.id}
@@ -83,9 +89,14 @@ export function DashboardOverview({ onNavigate }: DashboardOverviewProps) {
                       className="w-12 h-12 rounded-full flex items-center justify-center"
                       style={{ backgroundColor: `${stat.color}20` }}
                     >
-                      <stat.icon className="h-6 w-6" style={{ color: stat.color }} />
+                      <stat.icon
+                        className="h-6 w-6"
+                        style={{ color: stat.color }}
+                      />
                     </div>
-                    <span className="text-2xl font-bold text-[#1A4A52]">{stat.value}</span>
+                    <span className="text-2xl font-bold text-[#1A4A52]">
+                      {stat.value}
+                    </span>
                   </div>
                   <h3 className="font-medium text-[#1A4A52]">{stat.label}</h3>
                   <p className="text-sm text-[#2B6670]">{stat.description}</p>
@@ -95,7 +106,8 @@ export function DashboardOverview({ onNavigate }: DashboardOverviewProps) {
                     className="px-0 hover:text-opacity-80 mt-4"
                     style={{ color: stat.color }}
                   >
-                    View in {navItems.find((item) => item.id === stat.section)?.label}
+                    View in{" "}
+                    {navItems.find((item) => item.id === stat.section)?.label}
                   </Button>
                 </div>
               </motion.div>
@@ -109,7 +121,9 @@ export function DashboardOverview({ onNavigate }: DashboardOverviewProps) {
       >
         <div className="glass-card rounded-xl shadow-md p-6 mb-8">
           <h3 className="text-xl font-bold text-[#1A4A52] mb-4">Your Impact</h3>
-          <p className="text-[#2B6670] mb-6">Track your contributions to animal welfare</p>
+          <p className="text-[#2B6670] mb-6">
+            Track your contributions to animal welfare
+          </p>
 
           <div className="flex flex-wrap justify-center gap-4 md:gap-0">
             <div className="text-center px-8 py-4 md:border-r border-[#A0DADC]/30">
@@ -127,8 +141,6 @@ export function DashboardOverview({ onNavigate }: DashboardOverviewProps) {
           </div>
         </div>
       </motion.div>
-
-      
     </div>
-  )
+  );
 }

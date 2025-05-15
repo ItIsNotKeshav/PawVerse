@@ -25,7 +25,7 @@ import type { LoadingState } from "@/types/common";
 import { toast } from "sonner";
 import { supabase } from "@/lib/supabseclient";
 interface Animal {
-  id: string;
+  id: number;
   name: string;
   breed: string;
   age: number;
@@ -58,7 +58,7 @@ export function PawMatch() {
         console.log(allPets);
         if (allPets) {
           const mappedPets = allPets?.map((pet) => ({
-            id: pet.id?.toString() || 0, // Fallback if id is missing
+            id: pet.id || 0, // Fallback if id is missing
             name: pet.name || "Unnamed",
             breed: pet.breed || "Unknown Breed",
             age: pet.age || 0,
@@ -94,7 +94,7 @@ export function PawMatch() {
         const matchesSearch =
           animal.name
             .toLowerCase()
-            .includes (filters.searchTerm.toLowerCase()) ||
+            .includes(filters.searchTerm.toLowerCase()) ||
           animal.breed
             .toLowerCase()
             .includes(filters.searchTerm.toLowerCase()) ||
@@ -135,8 +135,8 @@ export function PawMatch() {
     setFilters((prev) => ({ ...prev, status: value }));
   };
 
-  const handleAdopt = () => {
-    router.push("/dashboard/adoption-interest");
+  const handleAdopt = (animalId: number) => {
+    router.push(`/dashboard/adoption-interest?animalId=${animalId}`);
   };
 
   const container = {
@@ -314,7 +314,7 @@ export function PawMatch() {
                       {animal.status === "Available" && (
                         <Button
                           className="flex-1 bg-[#F65075] hover:bg-[#F65075]/90 text-white rounded-full"
-                          onClick={handleAdopt}
+                          onClick={() => handleAdopt(animal.id)}
                         >
                           Adopt
                         </Button>
