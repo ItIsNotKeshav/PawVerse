@@ -40,7 +40,7 @@ export function PawMatch() {
         const matchesSearch =
           animal.name
             .toLowerCase()
-            .includes(filters.searchTerm.toLowerCase()) ||
+            .includes (filters.searchTerm.toLowerCase()) ||
           animal.breed
             .toLowerCase()
             .includes(filters.searchTerm.toLowerCase()) ||
