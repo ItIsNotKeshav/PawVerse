@@ -1,0 +1,103 @@
+"filename", "language", "TypeScript", "JSON", "JSON with Comments", "JavaScript", "TypeScript JSX", "CSS", "Markdown", "YAML", "XML", "comment", "blank", "total"
+"/home/itisnotkeshav/Documents/PawVerse/README.md", "Markdown", 0, 0, 0, 0, 0, 0, 18, 0, 0, 0, 12, 30
+"/home/itisnotkeshav/Documents/PawVerse/components.json", "JSON", 0, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21
+"/home/itisnotkeshav/Documents/PawVerse/components/animated-section.tsx", "TypeScript JSX", 0, 0, 0, 0, 27, 0, 0, 0, 0, 0, 5, 32
+"/home/itisnotkeshav/Documents/PawVerse/components/auth-form.tsx", "TypeScript JSX", 0, 0, 0, 0, 180, 0, 0, 0, 0, 2, 17, 199
+"/home/itisnotkeshav/Documents/PawVerse/components/dashboard/add-animal-form.tsx", "TypeScript JSX", 0, 0, 0, 0, 283, 0, 0, 0, 0, 2, 22, 307
+"/home/itisnotkeshav/Documents/PawVerse/components/dashboard/dashboard-overview.tsx", "TypeScript JSX", 0, 0, 0, 0, 141, 0, 0, 0, 0, 1, 13, 155
+"/home/itisnotkeshav/Documents/PawVerse/components/dashboard/feed-map.tsx", "TypeScript JSX", 0, 0, 0, 0, 297, 0, 0, 0, 0, 2, 27, 326
+"/home/itisnotkeshav/Documents/PawVerse/components/dashboard/law-paw.tsx", "TypeScript JSX", 0, 0, 0, 0, 332, 0, 0, 0, 0, 2, 25, 359
+"/home/itisnotkeshav/Documents/PawVerse/components/dashboard/paw-match.tsx", "TypeScript JSX", 0, 0, 0, 0, 214, 0, 0, 0, 0, 4, 25, 243
+"/home/itisnotkeshav/Documents/PawVerse/components/dashboard/paw-portal.tsx", "TypeScript JSX", 0, 0, 0, 0, 327, 0, 0, 0, 0, 1, 29, 357
+"/home/itisnotkeshav/Documents/PawVerse/components/dashboard/vet-net.tsx", "TypeScript JSX", 0, 0, 0, 0, 295, 0, 0, 0, 0, 1, 34, 330
+"/home/itisnotkeshav/Documents/PawVerse/components/feature-card.tsx", "TypeScript JSX", 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 4, 40
+"/home/itisnotkeshav/Documents/PawVerse/components/home-page.tsx", "TypeScript JSX", 0, 0, 0, 0, 455, 0, 0, 0, 0, 11, 26, 492
+"/home/itisnotkeshav/Documents/PawVerse/components/navbar.tsx", "TypeScript JSX", 0, 0, 0, 0, 95, 0, 0, 0, 0, 3, 10, 108
+"/home/itisnotkeshav/Documents/PawVerse/components/step-card.tsx", "TypeScript JSX", 0, 0, 0, 0, 34, 0, 0, 0, 0, 0, 4, 38
+"/home/itisnotkeshav/Documents/PawVerse/components/testimonial-card.tsx", "TypeScript JSX", 0, 0, 0, 0, 39, 0, 0, 0, 0, 0, 4, 43
+"/home/itisnotkeshav/Documents/PawVerse/components/theme-provider.tsx", "TypeScript JSX", 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 3, 12
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/accordion.tsx", "TypeScript JSX", 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 9, 59
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/alert-dialog.tsx", "TypeScript JSX", 0, 0, 0, 0, 127, 0, 0, 0, 0, 0, 15, 142
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/alert.tsx", "TypeScript JSX", 0, 0, 0, 0, 53, 0, 0, 0, 0, 0, 7, 60
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/aspect-ratio.tsx", "TypeScript JSX", 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4, 8
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/avatar.tsx", "TypeScript JSX", 0, 0, 0, 0, 44, 0, 0, 0, 0, 0, 7, 51
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/badge.tsx", "TypeScript JSX", 0, 0, 0, 0, 31, 0, 0, 0, 0, 0, 6, 37
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/breadcrumb.tsx", "TypeScript JSX", 0, 0, 0, 0, 105, 0, 0, 0, 0, 0, 11, 116
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/button.tsx", "TypeScript JSX", 0, 0, 0, 0, 51, 0, 0, 0, 0, 0, 6, 57
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/calendar.tsx", "TypeScript JSX", 0, 0, 0, 0, 61, 0, 0, 0, 0, 0, 6, 67
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/card.tsx", "TypeScript JSX", 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 9, 80
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/carousel.tsx", "TypeScript JSX", 0, 0, 0, 0, 232, 0, 0, 0, 0, 0, 31, 263
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/chart.tsx", "TypeScript JSX", 0, 0, 0, 0, 327, 0, 0, 0, 0, 2, 37, 366
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/checkbox.tsx", "TypeScript JSX", 0, 0, 0, 0, 26, 0, 0, 0, 0, 0, 5, 31
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/collapsible.tsx", "TypeScript JSX", 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 6, 12
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/command.tsx", "TypeScript JSX", 0, 0, 0, 0, 136, 0, 0, 0, 0, 0, 18, 154
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/context-menu.tsx", "TypeScript JSX", 0, 0, 0, 0, 182, 0, 0, 0, 0, 0, 19, 201
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/dialog.tsx", "TypeScript JSX", 0, 0, 0, 0, 109, 0, 0, 0, 0, 0, 14, 123
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/drawer.tsx", "TypeScript JSX", 0, 0, 0, 0, 105, 0, 0, 0, 0, 0, 14, 119
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/dropdown-menu.tsx", "TypeScript JSX", 0, 0, 0, 0, 182, 0, 0, 0, 0, 0, 19, 201
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/form.tsx", "TypeScript JSX", 0, 0, 0, 0, 153, 0, 0, 0, 0, 0, 26, 179
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/hover-card.tsx", "TypeScript JSX", 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 7, 30
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/input-otp.tsx", "TypeScript JSX", 0, 0, 0, 0, 63, 0, 0, 0, 0, 0, 9, 72
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/input.tsx", "TypeScript JSX", 0, 0, 0, 0, 19, 0, 0, 0, 0, 0, 4, 23
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/label.tsx", "TypeScript JSX", 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 6, 27
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/menubar.tsx", "TypeScript JSX", 0, 0, 0, 0, 217, 0, 0, 0, 0, 0, 20, 237
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/navigation-menu.tsx", "TypeScript JSX", 0, 0, 0, 0, 117, 0, 0, 0, 0, 0, 12, 129
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/pagination.tsx", "TypeScript JSX", 0, 0, 0, 0, 107, 0, 0, 0, 0, 0, 11, 118
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/popover.tsx", "TypeScript JSX", 0, 0, 0, 0, 25, 0, 0, 0, 0, 0, 7, 32
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/progress.tsx", "TypeScript JSX", 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 5, 29
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/radio-group.tsx", "TypeScript JSX", 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 6, 38
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/resizable.tsx", "TypeScript JSX", 0, 0, 0, 0, 39, 0, 0, 0, 0, 0, 7, 46
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/scroll-area.tsx", "TypeScript JSX", 0, 0, 0, 0, 43, 0, 0, 0, 0, 0, 6, 49
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/select.tsx", "TypeScript JSX", 0, 0, 0, 0, 146, 0, 0, 0, 0, 0, 15, 161
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/separator.tsx", "TypeScript JSX", 0, 0, 0, 0, 27, 0, 0, 0, 0, 0, 5, 32
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/sheet.tsx", "TypeScript JSX", 0, 0, 0, 0, 125, 0, 0, 0, 0, 0, 16, 141
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/sidebar.tsx", "TypeScript JSX", 0, 0, 0, 0, 697, 0, 0, 0, 0, 12, 55, 764
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/skeleton.tsx", "TypeScript JSX", 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 3, 16
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/skeletons.tsx", "TypeScript JSX", 0, 0, 0, 0, 114, 0, 0, 0, 0, 0, 6, 120
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/slider.tsx", "TypeScript JSX", 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 5, 29
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/sonner.tsx", "TypeScript JSX", 0, 0, 0, 0, 26, 0, 0, 0, 0, 0, 6, 32
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/switch.tsx", "TypeScript JSX", 0, 0, 0, 0, 25, 0, 0, 0, 0, 0, 5, 30
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/table.tsx", "TypeScript JSX", 0, 0, 0, 0, 107, 0, 0, 0, 0, 0, 11, 118
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/tabs.tsx", "TypeScript JSX", 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 8, 56
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/textarea.tsx", "TypeScript JSX", 0, 0, 0, 0, 19, 0, 0, 0, 0, 0, 4, 23
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/toast.tsx", "TypeScript JSX", 0, 0, 0, 0, 116, 0, 0, 0, 0, 0, 14, 130
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/toaster.tsx", "TypeScript JSX", 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 4, 36
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/toggle-group.tsx", "TypeScript JSX", 0, 0, 0, 0, 52, 0, 0, 0, 0, 0, 10, 62
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/toggle.tsx", "TypeScript JSX", 0, 0, 0, 0, 39, 0, 0, 0, 0, 0, 7, 46
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/tooltip.tsx", "TypeScript JSX", 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 8, 31
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/use-mobile.tsx", "TypeScript JSX", 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 5, 20
+"/home/itisnotkeshav/Documents/PawVerse/components/ui/use-toast.ts", "TypeScript", 160, 0, 0, 0, 0, 0, 0, 0, 0, 3, 32, 195
+"/home/itisnotkeshav/Documents/PawVerse/contexts/auth-context.tsx", "TypeScript JSX", 0, 0, 0, 0, 122, 0, 0, 0, 0, 1, 33, 156
+"/home/itisnotkeshav/Documents/PawVerse/data/feed-map.ts", "TypeScript", 65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 68
+"/home/itisnotkeshav/Documents/PawVerse/data/law-paw.ts", "TypeScript", 33, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 35
+"/home/itisnotkeshav/Documents/PawVerse/data/paw-match.ts", "TypeScript", 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 71
+"/home/itisnotkeshav/Documents/PawVerse/data/paw-portal.ts", "TypeScript", 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 66
+"/home/itisnotkeshav/Documents/PawVerse/data/vet-net.ts", "TypeScript", 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 70
+"/home/itisnotkeshav/Documents/PawVerse/hooks/use-mobile.tsx", "TypeScript JSX", 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 5, 20
+"/home/itisnotkeshav/Documents/PawVerse/hooks/use-toast.ts", "TypeScript", 160, 0, 0, 0, 0, 0, 0, 0, 0, 3, 32, 195
+"/home/itisnotkeshav/Documents/PawVerse/lib/supabase/client.ts", "TypeScript", 14, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 21
+"/home/itisnotkeshav/Documents/PawVerse/lib/supabase/server.ts", "TypeScript", 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 10
+"/home/itisnotkeshav/Documents/PawVerse/lib/supabase/services/abuse-report-service.ts", "TypeScript", 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 63
+"/home/itisnotkeshav/Documents/PawVerse/lib/supabase/services/animal-service.ts", "TypeScript", 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 88
+"/home/itisnotkeshav/Documents/PawVerse/lib/supabase/services/campaign-service.ts", "TypeScript", 109, 0, 0, 0, 0, 0, 0, 0, 0, 1, 34, 144
+"/home/itisnotkeshav/Documents/PawVerse/lib/supabase/services/feeding-point-service.ts", "TypeScript", 105, 0, 0, 0, 0, 0, 0, 0, 0, 1, 32, 138
+"/home/itisnotkeshav/Documents/PawVerse/lib/supabase/services/vet-service.ts", "TypeScript", 59, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 84
+"/home/itisnotkeshav/Documents/PawVerse/lib/utils.ts", "TypeScript", 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 7
+"/home/itisnotkeshav/Documents/PawVerse/next.config.mjs", "JavaScript", 0, 0, 0, 12, 0, 0, 0, 0, 0, 1, 1, 14
+"/home/itisnotkeshav/Documents/PawVerse/package-lock.json", "JSON", 0, 4849, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4850
+"/home/itisnotkeshav/Documents/PawVerse/package.json", "JSON", 0, 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 75
+"/home/itisnotkeshav/Documents/PawVerse/pnpm-lock.yaml", "YAML", 0, 0, 0, 0, 0, 0, 0, 3375, 0, 0, 690, 4065
+"/home/itisnotkeshav/Documents/PawVerse/postcss.config.mjs", "JavaScript", 0, 0, 0, 6, 0, 0, 0, 0, 0, 1, 2, 9
+"/home/itisnotkeshav/Documents/PawVerse/public/placeholder-logo.svg", "XML", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1
+"/home/itisnotkeshav/Documents/PawVerse/public/placeholder.svg", "XML", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1
+"/home/itisnotkeshav/Documents/PawVerse/styles/globals.css", "CSS", 0, 0, 0, 0, 0, 90, 0, 0, 0, 0, 5, 95
+"/home/itisnotkeshav/Documents/PawVerse/tailwind.config.ts", "TypeScript", 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 95
+"/home/itisnotkeshav/Documents/PawVerse/tsconfig.json", "JSON with Comments", 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 1, 28
+"/home/itisnotkeshav/Documents/PawVerse/types/common.ts", "TypeScript", 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 15
+"/home/itisnotkeshav/Documents/PawVerse/types/feed-map.ts", "TypeScript", 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 29
+"/home/itisnotkeshav/Documents/PawVerse/types/law-paw.ts", "TypeScript", 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 17
+"/home/itisnotkeshav/Documents/PawVerse/types/paw-match.ts", "TypeScript", 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 23
+"/home/itisnotkeshav/Documents/PawVerse/types/paw-portal.ts", "TypeScript", 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 36
+"/home/itisnotkeshav/Documents/PawVerse/types/supabase-types.ts", "TypeScript", 247, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 249
+"/home/itisnotkeshav/Documents/PawVerse/types/vet-net.ts", "TypeScript", 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 27
+"Total", "-", 1485, 4945, 27, 18, 7334, 90, 18, 3375, 2, 56, 1805, 19155

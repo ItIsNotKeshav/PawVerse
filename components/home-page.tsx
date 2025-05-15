@@ -1,16 +1,27 @@
-"use client"
+"use client";
 
-import Image from "next/image"
-import Link from "next/link"
-import { motion } from "framer-motion"
-import { Heart, MapPin, Stethoscope, Scale, BarChart3, Instagram, Twitter, Facebook, Mail, Phone } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { Navbar } from "@/components/navbar"
-import { AnimatedSection } from "@/components/animated-section"
-import { FeatureCard } from "@/components/feature-card"
-import { StepCard } from "@/components/step-card"
-import { TestimonialCard } from "@/components/testimonial-card"
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  Heart,
+  MapPin,
+  Stethoscope,
+  Scale,
+  BarChart3,
+  Instagram,
+  Twitter,
+  Facebook,
+  Mail,
+  Phone,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Navbar } from "@/components/navbar";
+import { AnimatedSection } from "@/components/animated-section";
+import { FeatureCard } from "@/components/feature-card";
+import { StepCard } from "@/components/step-card";
+import { TestimonialCard } from "@/components/testimonial-card";
 
 export default function HomePage() {
   return (
@@ -92,10 +103,13 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#F0FFFF] to-[#A0DADC]/20 -z-10" />
           <div className="container mx-auto px-6">
             <AnimatedSection className="text-center mb-20" triggerOnce={false}>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#2B6670] mb-6">About PawVerse</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#2B6670] mb-6">
+                About PawVerse
+              </h2>
               <p className="max-w-2xl mx-auto text-[#7AD3D1] text-lg">
-                A comprehensive platform designed to connect animal lovers, veterinarians, shelters, and NGOs to create
-                a better world for our furry friends.
+                A comprehensive platform designed to connect animal lovers,
+                veterinarians, shelters, and NGOs to create a better world for
+                our furry friends.
               </p>
             </AnimatedSection>
 
@@ -148,9 +162,12 @@ export default function HomePage() {
         <section className="py-28 relative bg-[#2B6670] section-wave-dark">
           <div className="container mx-auto px-6">
             <AnimatedSection className="text-center mb-20" triggerOnce={false}>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Interactive Map</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                Interactive Map
+              </h2>
               <p className="max-w-2xl mx-auto text-[#A0DADC] text-lg">
-                Discover feeding zones, adoption centers, and vet clinics near you
+                Discover feeding zones, adoption centers, and vet clinics near
+                you
               </p>
             </AnimatedSection>
 
@@ -163,28 +180,43 @@ export default function HomePage() {
                       <motion.div
                         className="absolute top-1/4 left-1/3"
                         animate={{ y: [0, -10, 0] }}
-                        transition={{ repeat: Number.POSITIVE_INFINITY, duration: 2 }}
+                        transition={{
+                          repeat: Number.POSITIVE_INFINITY,
+                          duration: 2,
+                        }}
                       >
                         <MapPin className="h-8 w-8 text-[#F65075]" />
                       </motion.div>
                       <motion.div
                         className="absolute top-1/2 left-1/2"
                         animate={{ y: [0, -10, 0] }}
-                        transition={{ repeat: Number.POSITIVE_INFINITY, duration: 2, delay: 0.5 }}
+                        transition={{
+                          repeat: Number.POSITIVE_INFINITY,
+                          duration: 2,
+                          delay: 0.5,
+                        }}
                       >
                         <MapPin className="h-8 w-8 text-[#58B8B2]" />
                       </motion.div>
                       <motion.div
                         className="absolute bottom-1/3 right-1/4"
                         animate={{ y: [0, -10, 0] }}
-                        transition={{ repeat: Number.POSITIVE_INFINITY, duration: 2, delay: 1 }}
+                        transition={{
+                          repeat: Number.POSITIVE_INFINITY,
+                          duration: 2,
+                          delay: 1,
+                        }}
                       >
                         <MapPin className="h-8 w-8 text-[#FFC49B]" />
                       </motion.div>
                       <motion.div
                         className="absolute top-1/3 right-1/3"
                         animate={{ y: [0, -10, 0] }}
-                        transition={{ repeat: Number.POSITIVE_INFINITY, duration: 2, delay: 1.5 }}
+                        transition={{
+                          repeat: Number.POSITIVE_INFINITY,
+                          duration: 2,
+                          delay: 1.5,
+                        }}
                       >
                         <Stethoscope className="h-8 w-8 text-[#F65075]" />
                       </motion.div>
@@ -200,8 +232,10 @@ export default function HomePage() {
                         <Heart className="h-5 w-5 text-[#F65075]" />
                         <h3 className="font-bold">Adoption Center</h3>
                       </div>
-                      <p className="text-sm text-[#2B6670]/80">Happy Paws Shelter</p>
-                      <p className="text-xs text-[#7AD3D1]">3.7 km away</p>
+                      <p className="text-sm text-[#2B6670]/80">
+                        Happy Paws Shelter
+                      </p>
+                      <p className="text-xs text-[#7AD3D1]">2.3 miles away</p>
                     </div>
                   </Card>
                 </div>
@@ -221,9 +255,12 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#F0FFFF] to-[#A0DADC]/20 -z-10" />
           <div className="container mx-auto px-6">
             <AnimatedSection className="text-center mb-20" triggerOnce={false}>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#2B6670] mb-6">How It Works</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#2B6670] mb-6">
+                How It Works
+              </h2>
               <p className="max-w-2xl mx-auto text-[#7AD3D1] text-lg">
-                Join our community and start making a difference in just three simple steps
+                Join our community and start making a difference in just three
+                simple steps
               </p>
             </AnimatedSection>
 
@@ -295,12 +332,18 @@ export default function HomePage() {
         </section>
 
         {/* Testimonials/Impact Section */}
-        <section id="impact" className="py-28 relative bg-[#2B6670] section-wave-dark">
+        <section
+          id="impact"
+          className="py-28 relative bg-[#2B6670] section-wave-dark"
+        >
           <div className="container mx-auto px-6">
             <AnimatedSection className="text-center mb-20" triggerOnce={false}>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Impact Stories</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                Impact Stories
+              </h2>
               <p className="max-w-2xl mx-auto text-[#A0DADC] text-lg">
-                See how PawVerse is transforming animal welfare across communities
+                See how PawVerse is transforming animal welfare across
+                communities
               </p>
             </AnimatedSection>
 
@@ -370,7 +413,8 @@ export default function HomePage() {
                     viewport={{ once: false }}
                     className="max-w-2xl mx-auto text-[#41838f] text-xl mb-10"
                   >
-                    Join thousands of animal lovers making a difference every day
+                    Join thousands of animal lovers making a difference every
+                    day
                   </motion.p>
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -383,11 +427,14 @@ export default function HomePage() {
                       asChild
                       className="bg-[#F65075] hover:bg-[#F65075]/90 text-white text-lg px-6 py-3 h-auto rounded-full shadow-lg hover:shadow-xl transition-all"
                     >
-                      <Link href="/signup">Join PawVerse Today</Link>
+                      <Link href="/auth">Join PawVerse Today</Link>
                     </Button>
                     <p className="text-[#2B6670] font-medium">
                       Already a member?{" "}
-                      <Link href="/login" className="text-[#F65075] hover:underline">
+                      <Link
+                        href="/auth"
+                        className="text-[#F65075] hover:underline"
+                      >
                         Log in
                       </Link>
                     </p>
@@ -411,7 +458,8 @@ export default function HomePage() {
                   <span className="text-2xl font-bold">PawVerse</span>
                 </div>
                 <p className="text-[#A0DADC]">
-                  Empowering communities to care for animals through technology and compassion.
+                  Empowering communities to care for animals through technology
+                  and compassion.
                 </p>
               </div>
 
@@ -419,22 +467,34 @@ export default function HomePage() {
                 <h3 className="text-lg font-bold mb-6">Quick Links</h3>
                 <ul className="space-y-3">
                   <li>
-                    <Link href="#" className="text-[#A0DADC] hover:text-white transition-colors">
+                    <Link
+                      href="#"
+                      className="text-[#A0DADC] hover:text-white transition-colors"
+                    >
                       Home
                     </Link>
                   </li>
                   <li>
-                    <Link href="#features" className="text-[#A0DADC] hover:text-white transition-colors">
+                    <Link
+                      href="#features"
+                      className="text-[#A0DADC] hover:text-white transition-colors"
+                    >
                       Features
                     </Link>
                   </li>
                   <li>
-                    <Link href="#how-it-works" className="text-[#A0DADC] hover:text-white transition-colors">
+                    <Link
+                      href="#how-it-works"
+                      className="text-[#A0DADC] hover:text-white transition-colors"
+                    >
                       How It Works
                     </Link>
                   </li>
                   <li>
-                    <Link href="#impact" className="text-[#A0DADC] hover:text-white transition-colors">
+                    <Link
+                      href="#impact"
+                      className="text-[#A0DADC] hover:text-white transition-colors"
+                    >
                       Impact
                     </Link>
                   </li>
@@ -481,11 +541,13 @@ export default function HomePage() {
             </div>
 
             <div className="border-t border-[#A0DADC]/20 mt-16 pt-8 text-center text-[#A0DADC]">
-              <p>© {new Date().getFullYear()} PawVerse. All rights reserved.</p>
+              <p>
+                © {new Date().getFullYear()} PawVerse. All rights reserved.
+              </p>
             </div>
           </div>
         </footer>
       </div>
     </div>
-  )
+  );
 }
