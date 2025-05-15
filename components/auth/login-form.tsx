@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-// import { useUserStore } from "@/store/userStore";
+import { useUserStore } from "@/store/userStore";
 import { supabase } from "@/lib/supabseclient";
 import bcrypt from "bcryptjs";
 import { Loader2 } from "lucide-react";
@@ -38,7 +38,8 @@ export function LoginForm({
   onModeChangeAction: () => void;
 }) {
   const router = useRouter();
-  // const { setAuthenticated, setEmail } = useUserStore();
+  const { isAuthenticated, setAuthenticated, setEmail, hydrated } =
+    useUserStore();
   const [isLoading, setIsLoading] = useState(false);
 
   const form = useForm<z.infer<typeof loginFormSchema>>({
@@ -60,7 +61,11 @@ export function LoginForm({
         .single();
 
       if (!user || error) {
-        toast.error("Invalid email or user not found");
+        toast("Invalid email or password", {
+          style: {
+            color: "red",
+          },
+        });
         return;
       }
 
@@ -70,13 +75,21 @@ export function LoginForm({
       );
 
       if (!isPasswordCorrect) {
-        toast.error("Incorrect password");
+        toast("Invalid password", {
+          style: {
+            color: "red",
+          },
+        });
         return;
       }
 
-      // setAuthenticated(true);
-      // setEmail(values.email);
-      toast.success("Login successful");
+      setAuthenticated(true);
+      setEmail(values.email);
+      toast("Login Succesfull", {
+        style: {
+          color: "green",
+        },
+      });
       router.push("/dashboard");
     } catch (err) {
       console.error("Login error:", err);
@@ -85,6 +98,14 @@ export function LoginForm({
       setIsLoading(false);
     }
   }
+
+  useEffect(() => {
+    if (hydrated && isAuthenticated) {
+      router.push("/dashboard");
+    }
+  }, [hydrated, isAuthenticated]);
+
+  if (!hydrated) return null;
 
   return (
     <Form {...form}>

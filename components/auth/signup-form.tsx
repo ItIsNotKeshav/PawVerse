@@ -5,12 +5,13 @@ import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-// import { useUserStore } from "@/store/userStore"
+import { useUserStore } from "@/store/userStore";
 import { supabase } from "@/lib/supabseclient";
 import bcrypt from "bcryptjs";
 import { Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+
 import {
   Form,
   FormControl,
@@ -38,7 +39,7 @@ export function SignUpForm({
   onModeChangeAction: () => void;
 }) {
   const router = useRouter();
-  // const { setAuthenticated, setEmail } = useUserStore()
+  const { setAuthenticated, setEmail } = useUserStore();
   const [isLoading, setIsLoading] = useState(false);
 
   const form = useForm<z.infer<typeof signUpFormSchema>>({
@@ -62,7 +63,11 @@ export function SignUpForm({
         .single();
 
       if (existingUser) {
-        toast.error("Email already registered");
+        toast("Email already registered", {
+          style: {
+            color: "red",
+          },
+        });
         return;
       }
 
@@ -82,9 +87,13 @@ export function SignUpForm({
         throw createError;
       }
 
-      // setAuthenticated(true)
-      // setEmail(values.email)
-      toast.success("Account created successfully");
+      setAuthenticated(true);
+      setEmail(values.email);
+      toast("Account created succesfully", {
+        style: {
+          color: "green",
+        },
+      });
       router.push("/dashboard");
     } catch (err) {
       console.error("Signup error:", err);
