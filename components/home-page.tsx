@@ -179,7 +179,6 @@ export default function HomePage() {
                 you
               </p>
             </AnimatedSection>
-
             <AnimatedSection delay={0.4} triggerOnce={false}>
               <div className="relative h-[550px] rounded-3xl overflow-hidden shadow-2xl">
                 <div className="absolute inset-0 bg-[#1D4D55]">

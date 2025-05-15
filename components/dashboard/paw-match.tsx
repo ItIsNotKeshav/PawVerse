@@ -1,78 +1,84 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState, useEffect } from "react"
-import Image from "next/image"
-import { motion, AnimatePresence } from "framer-motion"
-import { Heart, Filter, Search, MapPin, Plus } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Badge } from "@/components/ui/badge"
-import { AnimalCardSkeleton } from "@/components/ui/skeletons"
-import { AddAnimalForm } from "@/components/dashboard/add-animal-form"
-import { animals } from "@/data/paw-match"
-import type { Animal, AnimalFilters } from "@/types/paw-match"
-import type { LoadingState } from "@/types/common"
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { Heart, Filter, Search, MapPin, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import { AnimalCardSkeleton } from "@/components/ui/skeletons";
+import { AddAnimalForm } from "@/components/dashboard/add-animal-form";
+import { animals } from "@/data/paw-match";
+import type { Animal, AnimalFilters } from "@/types/paw-match";
+import type { LoadingState } from "@/types/common";
 
 export function PawMatch() {
   const [filters, setFilters] = useState<AnimalFilters>({
     searchTerm: "",
     animalType: "all",
     status: "all",
-  })
-  const [filteredAnimals, setFilteredAnimals] = useState<Animal[]>([])
-  const [loadingState, setLoadingState] = useState<LoadingState>("loading")
-  const [showAddForm, setShowAddForm] = useState(false)
+  });
+  const [filteredAnimals, setFilteredAnimals] = useState<Animal[]>([]);
+  const [loadingState, setLoadingState] = useState<LoadingState>("loading");
+  const [showAddForm, setShowAddForm] = useState(false);
 
   useEffect(() => {
     // Simulate API call
     const timer = setTimeout(() => {
       const filtered = animals.filter((animal) => {
         const matchesSearch =
-          animal.name.toLowerCase().includes(filters.searchTerm.toLowerCase()) ||
-          animal.breed.toLowerCase().includes(filters.searchTerm.toLowerCase()) ||
-          animal.location.toLowerCase().includes(filters.searchTerm.toLowerCase())
+          animal.name
+            .toLowerCase()
+            .includes(filters.searchTerm.toLowerCase()) ||
+          animal.breed
+            .toLowerCase()
+            .includes(filters.searchTerm.toLowerCase()) ||
+          animal.location
+            .toLowerCase()
+            .includes(filters.searchTerm.toLowerCase());
 
-        const matchesType = filters.animalType === "all" || animal.type === filters.animalType
+        const matchesType =
+          filters.animalType === "all" || animal.type === filters.animalType;
         const matchesStatus =
           filters.status === "all" ||
           (filters.status === "available" && animal.status === "Available") ||
-          (filters.status === "foster" && animal.status === "Foster Only")
+          (filters.status === "foster" && animal.status === "Foster Only");
 
-        return matchesSearch && matchesType && matchesStatus
-      })
+        return matchesSearch && matchesType && matchesStatus;
+      });
 
-      setFilteredAnimals(filtered)
-      setLoadingState("success")
-    }, 1000)
+      setFilteredAnimals(filtered);
+      setLoadingState("success");
+    }, 1000);
 
-    return () => clearTimeout(timer)
-  }, [filters])
+    return () => clearTimeout(timer);
+  }, [filters]);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setLoadingState("loading")
-    setFilters((prev) => ({ ...prev, searchTerm: e.target.value }))
-  }
+    setLoadingState("loading");
+    setFilters((prev) => ({ ...prev, searchTerm: e.target.value }));
+  };
 
   const handleAnimalTypeChange = (value: string) => {
-    setLoadingState("loading")
-    setFilters((prev) => ({ ...prev, animalType: value }))
-  }
+    setLoadingState("loading");
+    setFilters((prev) => ({ ...prev, animalType: value }));
+  };
 
   const handleStatusChange = (value: string) => {
-    setLoadingState("loading")
-    setFilters((prev) => ({ ...prev, status: value }))
-  }
-
-  const handleAddAnimal = (data: any) => {
-    console.log("New animal data:", data)
-    // In a real app, this would send the data to an API
-    // For now, we'll just show a success message
-    alert("Animal added successfully!")
-  }
+    setLoadingState("loading");
+    setFilters((prev) => ({ ...prev, status: value }));
+  };
 
   const container = {
     hidden: { opacity: 0 },
@@ -82,12 +88,12 @@ export function PawMatch() {
         staggerChildren: 0.1,
       },
     },
-  }
+  };
 
   const item = {
     hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-  }
+  };
 
   return (
     <div className="py-8">
@@ -111,8 +117,8 @@ export function PawMatch() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-[#2B6670] max-w-2xl"
           >
-            Connect with animals waiting for adoption or foster homes. Find your perfect companion and give them a
-            forever home.
+            Connect with animals waiting for adoption or foster homes. Find your
+            perfect companion and give them a forever home.
           </motion.p>
         </div>
       </div>
@@ -126,7 +132,10 @@ export function PawMatch() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
           <div className="grid md:grid-cols-3 gap-4 w-full md:w-auto">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#7AD3D1]" size={18} />
+              <Search
+                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#7AD3D1]"
+                size={18}
+              />
               <Input
                 placeholder="Search by name, breed, location..."
                 className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring"
@@ -137,7 +146,10 @@ export function PawMatch() {
 
             <div className="flex items-center gap-2">
               <Filter size={18} className="text-[#7AD3D1]" />
-              <Select value={filters.animalType} onValueChange={handleAnimalTypeChange}>
+              <Select
+                value={filters.animalType}
+                onValueChange={handleAnimalTypeChange}
+              >
                 <SelectTrigger className="border-[#A0DADC] focus:border-[#58B8B2] focus:ring-[#58B8B2]">
                   <SelectValue placeholder="Animal Type" />
                 </SelectTrigger>
@@ -157,7 +169,9 @@ export function PawMatch() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Statuses</SelectItem>
-                  <SelectItem value="available">Available for Adoption</SelectItem>
+                  <SelectItem value="available">
+                    Available for Adoption
+                  </SelectItem>
                   <SelectItem value="foster">Foster Only</SelectItem>
                 </SelectContent>
               </Select>
@@ -187,20 +201,41 @@ export function PawMatch() {
               </motion.div>
             ))
           : filteredAnimals.map((animal) => (
-              <motion.div key={animal.id} variants={item} whileHover={{ y: -5 }} className="h-full">
+              <motion.div
+                key={animal.id}
+                variants={item}
+                whileHover={{ y: -5 }}
+                className="h-full"
+              >
                 <Card className="overflow-hidden h-full border-none glass-card shadow-md hover:shadow-lg transition-all duration-300">
                   <div className="relative h-48">
-                    <Image src={animal.image || "/placeholder.svg"} alt={animal.name} fill className="object-cover" />
+                    <Image
+                      src={animal.image || "/placeholder.svg"}
+                      alt={animal.name}
+                      fill
+                      className="object-cover"
+                    />
                     <div className="absolute top-3 right-3">
-                      <Badge className={animal.status === "Available" ? "bg-[#58B8B2]" : "bg-[#FFC49B]"}>
+                      <Badge
+                        className={
+                          animal.status === "Available"
+                            ? "bg-[#58B8B2]"
+                            : "bg-[#FFC49B]"
+                        }
+                      >
                         {animal.status}
                       </Badge>
                     </div>
                   </div>
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start mb-2">
-                      <h3 className="text-xl font-bold text-[#1A4A52]">{animal.name}</h3>
-                      <Badge variant="outline" className="border-[#A0DADC] text-[#2B6670]">
+                      <h3 className="text-xl font-bold text-[#1A4A52]">
+                        {animal.name}
+                      </h3>
+                      <Badge
+                        variant="outline"
+                        className="border-[#A0DADC] text-[#2B6670]"
+                      >
                         {animal.type === "dog" ? "Dog" : "Cat"}
                       </Badge>
                     </div>
@@ -212,7 +247,9 @@ export function PawMatch() {
                       <span>{animal.location}</span>
                     </div>
 
-                    <p className="text-sm text-[#2B6670] mb-6">{animal.health}</p>
+                    <p className="text-sm text-[#2B6670] mb-6">
+                      {animal.health}
+                    </p>
 
                     <div className="flex gap-3">
                       {animal.status === "Available" && (
@@ -224,7 +261,9 @@ export function PawMatch() {
                         variant="outline"
                         className="flex-1 border-[#A0DADC] text-[#2B6670] hover:bg-[#2B6670]/10 rounded-full"
                       >
-                        {animal.status === "Available" ? "Foster" : "Foster Now"}
+                        {animal.status === "Available"
+                          ? "Foster"
+                          : "Foster Now"}
                       </Button>
                     </div>
                   </CardContent>
@@ -235,8 +274,10 @@ export function PawMatch() {
 
       {/* Add Animal Form Modal */}
       <AnimatePresence>
-        {showAddForm && <AddAnimalForm onClose={() => setShowAddForm(false)} onSubmit={handleAddAnimal} />}
+        {showAddForm && (
+          <AddAnimalForm onCloseAction={() => setShowAddForm(false)} />
+        )}
       </AnimatePresence>
     </div>
-  )
+  );
 }

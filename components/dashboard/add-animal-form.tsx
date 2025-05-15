@@ -1,23 +1,28 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { X, Upload, Check } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { X, Upload, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 interface AddAnimalFormProps {
-  onClose: () => void
-  onSubmit: (data: any) => void
+  onClose: () => void;
 }
 
-export function AddAnimalForm({ onClose, onSubmit }: AddAnimalFormProps) {
+export function AddAnimalForm({ onClose }: AddAnimalFormProps) {
   const [formData, setFormData] = useState({
     name: "",
     type: "",
@@ -28,44 +33,46 @@ export function AddAnimalForm({ onClose, onSubmit }: AddAnimalFormProps) {
     health: "",
     description: "",
     image: null,
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   const handleSelectChange = (name: string, value: string) => {
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (file) {
-      setFormData((prev) => ({ ...prev, image: file }))
+  // const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   const file = e.target.files?.[0];
+  //   if (file) {
+  //     setFormData((prev) => ({ ...prev, image: file }));
 
-      // Create preview URL
-      const reader = new FileReader()
-      reader.onloadend = () => {
-        setPreviewUrl(reader.result as string)
-      }
-      reader.readAsDataURL(file)
-    }
-  }
+  //     // Create preview URL
+  //     const reader = new FileReader();
+  //     reader.onloadend = () => {
+  //       setPreviewUrl(reader.result as string);
+  //     };
+  //     reader.readAsDataURL(file);
+  //   }
+  // };
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+    e.preventDefault();
+    setIsSubmitting(true);
 
     // Simulate form submission
     setTimeout(() => {
-      onSubmit(formData)
-      setIsSubmitting(false)
-      onClose()
-    }, 1500)
-  }
+      onSubmit(formData);
+      setIsSubmitting(false);
+      onClose();
+    }, 1500);
+  };
 
   return (
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
@@ -107,7 +114,11 @@ export function AddAnimalForm({ onClose, onSubmit }: AddAnimalFormProps) {
                 <Label htmlFor="type" className="text-[#1A4A52]">
                   Type *
                 </Label>
-                <Select value={formData.type} onValueChange={(value) => handleSelectChange("type", value)} required>
+                <Select
+                  value={formData.type}
+                  onValueChange={(value) => handleSelectChange("type", value)}
+                  required
+                >
                   <SelectTrigger className="border-[#A0DADC] focus:border-[#58B8B2] focus:ring-[#58B8B2]">
                     <SelectValue placeholder="Select animal type" />
                   </SelectTrigger>
@@ -236,8 +247,8 @@ export function AddAnimalForm({ onClose, onSubmit }: AddAnimalFormProps) {
                       <button
                         type="button"
                         onClick={() => {
-                          setPreviewUrl(null)
-                          setFormData((prev) => ({ ...prev, image: null }))
+                          setPreviewUrl(null);
+                          setFormData((prev) => ({ ...prev, image: null }));
                         }}
                         className="absolute top-2 right-2 h-6 w-6 bg-white rounded-full flex items-center justify-center shadow-md"
                       >
@@ -247,8 +258,12 @@ export function AddAnimalForm({ onClose, onSubmit }: AddAnimalFormProps) {
                   ) : (
                     <>
                       <Upload className="h-8 w-8 text-[#7AD3D1] mx-auto mb-2" />
-                      <p className="text-[#7AD3D1] mb-2">Drag and drop an image or click to browse</p>
-                      <p className="text-xs text-[#7AD3D1]/70">Accepted formats: JPG, PNG (Max size: 5MB)</p>
+                      <p className="text-[#7AD3D1] mb-2">
+                        Drag and drop an image or click to browse
+                      </p>
+                      <p className="text-xs text-[#7AD3D1]/70">
+                        Accepted formats: JPG, PNG (Max size: 5MB)
+                      </p>
                       <Input
                         id="image"
                         type="file"
@@ -260,7 +275,9 @@ export function AddAnimalForm({ onClose, onSubmit }: AddAnimalFormProps) {
                       <Button
                         type="button"
                         variant="outline"
-                        onClick={() => document.getElementById("image")?.click()}
+                        onClick={() =>
+                          document.getElementById("image")?.click()
+                        }
                         className="mt-4 border-[#A0DADC] text-[#58B8B2] hover:bg-[#2B6670]/10 rounded-full"
                       >
                         Browse Files
@@ -302,5 +319,5 @@ export function AddAnimalForm({ onClose, onSubmit }: AddAnimalFormProps) {
         </form>
       </motion.div>
     </div>
-  )
+  );
 }
