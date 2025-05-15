@@ -377,6 +377,27 @@ export default function HomePage() {
                 delay={0.5}
                 triggerOnce={false}
               />
+              <TestimonialCard
+                name="Sarah Johnson"
+                role="Volunteer"
+                quote="PawVerse helped me connect with local shelters and organize feeding drives that have helped over 200 strays in my neighborhood."
+                delay={0.1}
+                triggerOnce={false}
+              />
+              <TestimonialCard
+                name="Dr. Michael Chen"
+                role="Veterinarian"
+                quote="As a vet, I've been able to provide emergency care to animals in need through the VetNet feature. It's revolutionized how we respond to cases."
+                delay={0.3}
+                triggerOnce={false}
+              />
+              <TestimonialCard
+                name="Happy Paws NGO"
+                role="Organization"
+                quote="The PawPortal dashboard has streamlined our operations and helped us increase adoptions by 40% in just three months."
+                delay={0.5}
+                triggerOnce={false}
+              />
             </div>
           </div>
         </section>

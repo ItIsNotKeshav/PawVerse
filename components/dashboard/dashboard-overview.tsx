@@ -128,27 +128,7 @@ export function DashboardOverview({ onNavigate }: DashboardOverviewProps) {
         </div>
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-        className="text-center"
-      >
-        <p className="text-[#2B6670] mb-4">Ready to make a difference?</p>
-        <div className="flex flex-wrap justify-center gap-4">
-          {navItems.map((item) => (
-            <Button
-              key={item.id}
-              onClick={() => onNavigate(item.id)}
-              className="bg-white hover:bg-white/90 border border-[#A0DADC] shadow-sm rounded-full"
-              style={{ color: item.color }}
-            >
-              <item.icon size={16} className="mr-2" />
-              {item.label}
-            </Button>
-          ))}
-        </div>
-      </motion.div>
+      
     </div>
   )
 }
