@@ -14,6 +14,7 @@ import {
   Facebook,
   Mail,
   Phone,
+  Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -150,6 +151,14 @@ export default function HomePage() {
                 title="PawPortal"
                 description="Dashboard for NGOs to manage resources and volunteers"
                 icon={BarChart3}
+                color="#FFC49B"
+                delay={0.5}
+                triggerOnce={false}
+              />
+              <FeatureCard
+                title="AdoptionRaise"
+                description="Dashboard owners to put up their pets for adoption"
+                icon={Star}
                 color="#FFC49B"
                 delay={0.5}
                 triggerOnce={false}
