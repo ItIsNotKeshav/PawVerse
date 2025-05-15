@@ -32,7 +32,11 @@ const itemVariants = {
   },
 };
 
-export function SignUpForm({ onModeChange }: { onModeChange: () => void }) {
+export function SignUpForm({
+  onModeChangeAction,
+}: {
+  onModeChangeAction: () => void;
+}) {
   const router = useRouter();
   // const { setAuthenticated, setEmail } = useUserStore()
   const [isLoading, setIsLoading] = useState(false);
@@ -101,10 +105,10 @@ export function SignUpForm({ onModeChange }: { onModeChange: () => void }) {
               <FormItem>
                 <FormLabel className="text-[#2B6670]">Name</FormLabel>
                 <FormControl>
-                  <Input 
-                    placeholder="John Doe" 
+                  <Input
+                    placeholder="John Doe"
                     className="rounded-lg border-[#7AD3D1]/30 focus:border-[#7AD3D1] focus:ring-[#7AD3D1]/30"
-                    {...field} 
+                    {...field}
                   />
                 </FormControl>
                 <FormMessage className="text-[#F65075]" />
@@ -142,11 +146,11 @@ export function SignUpForm({ onModeChange }: { onModeChange: () => void }) {
               <FormItem>
                 <FormLabel className="text-[#2B6670]">Password</FormLabel>
                 <FormControl>
-                  <Input 
-                    type="password" 
-                    placeholder="••••••••" 
+                  <Input
+                    type="password"
+                    placeholder="••••••••"
                     className="rounded-lg border-[#7AD3D1]/30 focus:border-[#7AD3D1] focus:ring-[#7AD3D1]/30"
-                    {...field} 
+                    {...field}
                   />
                 </FormControl>
                 <FormMessage className="text-[#F65075]" />

@@ -55,9 +55,9 @@ export function AuthContainer() {
               transition={{ duration: 0.4 }}
             >
               {isLogin ? (
-                <LoginForm onModeChange={toggleMode} />
+                <LoginForm onModeChangeAction={toggleMode} />
               ) : (
-                <SignUpForm onModeChange={toggleMode} />
+                <SignUpForm onModeChangeAction={toggleMode} />
               )}
             </motion.div>
           </AnimatePresence>
