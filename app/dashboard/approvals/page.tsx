@@ -28,6 +28,19 @@ type Application = {
   location: string;
 };
 
+type SupabaseApplication = {
+  id: string;
+  created_at: string;
+  full_name: string;
+  status: string;
+  address: string;
+  pets: {
+    name: string;
+    breed: string;
+    type: string;
+    location: string;
+  } | null;
+};
 export default function ApplicationsPage() {
   const [applications, setApplications] = useState<Application[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
@@ -46,8 +59,8 @@ export default function ApplicationsPage() {
         console.error("Error fetching applications:", error);
         return;
       }
-
-      const formattedApps = data.map((app) => ({
+      const typedData = data as unknown as SupabaseApplication[];
+      const formattedApps = typedData.map((app) => ({
         id: app.id.toString(),
         applicantName: app.full_name,
         petName: app.pets?.name || "Unknown",
