@@ -139,6 +139,10 @@ export function PawMatch() {
     router.push(`/dashboard/adoption-interest?animalId=${animalId}`);
   };
 
+  const handleFoster = () => {
+    router.push("/dashboard/foster-interest");
+  };
+
   const container = {
     hidden: { opacity: 0 },
     show: {
@@ -267,7 +271,7 @@ export function PawMatch() {
                 className="h-full"
               >
                 <Card className="overflow-hidden h-full border-none glass-card shadow-md hover:shadow-lg transition-all duration-300">
-                  <div className="relative h-48">
+                  <div className="relative h-64">
                     <Image
                       src={animal.image || "/placeholder.svg"}
                       alt={animal.name}
@@ -322,6 +326,7 @@ export function PawMatch() {
                       <Button
                         variant="outline"
                         className="flex-1 border-[#A0DADC] text-[#2B6670] hover:bg-[#2B6670]/10 rounded-full"
+                        onClick={handleFoster}
                       >
                         {animal.status === "Available"
                           ? "Foster"

@@ -33,6 +33,7 @@ import { PawPortal } from "@/components/dashboard/paw-portal";
 import { DashboardOverview } from "@/components/dashboard/dashboard-overview";
 import ApplicationsPage from "./approvals/page";
 import { useUserStore } from "@/store/userStore";
+import Image from "next/image";
 
 // Dummy notifications data
 const notifications = [
@@ -196,7 +197,7 @@ export default function DashboardPage() {
             <div className="p-6 flex items-center justify-between">
               <Link href="/" className="flex items-center gap-2">
                 <div className="h-10 w-10 rounded-full gradient-teal flex items-center justify-center">
-                  <Heart className="h-5 w-5 text-white" />
+                  <Image src="/logo.png" alt="Logo" className="rounded-sm" width={40} height={40} />
                 </div>
                 <span className="text-2xl font-bold text-[#1A4A52]">
                   PawVerse
