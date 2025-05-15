@@ -83,7 +83,7 @@ export default function DashboardPage() {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [activeSection, setActiveSection] = useState("dashboard");
   const [unreadNotifications, setUnreadNotifications] = useState(
-    notifications.filter((n) => !n.read).length,
+    notifications.filter((n) => !n.read).length
   );
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const notificationsRef = useRef<HTMLDivElement>(null);
@@ -168,6 +168,9 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-[#F0FFFF]/50 flex pet-emoji-pattern">
       {/* Floating Sidebar Toggle Button - Always visible */}
+      
+
+      {/* Floating Sidebar - Desktop */}
       <div
         className="fixed left-0 top-1/2 transform -translate-y-1/2 w-8 h-16 bg-white rounded-r-full flex items-center justify-center shadow-md cursor-pointer z-40"
         onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
@@ -178,8 +181,6 @@ export default function DashboardPage() {
           <ChevronLeft size={16} className="text-[#2B6670]" />
         )}
       </div>
-
-      {/* Floating Sidebar - Desktop */}
       <AnimatePresence>
         {!isSidebarCollapsed && (
           <motion.div
@@ -303,9 +304,14 @@ export default function DashboardPage() {
       </AnimatePresence>
 
       {/* Main Content */}
-      <div className="flex-1" ref={mainContentRef}>
+      <div
+        className={`flex-1 transition-all duration-300 ${
+          isSidebarCollapsed ? "md:ml-0" : "md:ml-64"
+        }`}
+        ref={mainContentRef}
+      >
         {/* Header - Fixed to the top and full width */}
-        <header className="glass-card shadow-sm py-4 px-6 sticky top-0 z-20 w-full">
+        <header className="bg-transparent py-4 px-6 sticky top-0 z-20 w-full">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button

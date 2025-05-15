@@ -1,6 +1,7 @@
 "use client";
 
 import type React from "react";
+import { useRouter } from "next/navigation";
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
@@ -36,6 +37,7 @@ interface Animal {
   type?: string;
 }
 export function PawMatch() {
+  const router = useRouter();
   const [filters, setFilters] = useState<AnimalFilters>({
     searchTerm: "",
     animalType: "all",
@@ -131,6 +133,10 @@ export function PawMatch() {
   const handleStatusChange = (value: string) => {
     setLoadingState("loading");
     setFilters((prev) => ({ ...prev, status: value }));
+  };
+
+  const handleAdopt = () => {
+    router.push("/dashboard/adoption-interest");
   };
 
   const container = {
@@ -306,7 +312,10 @@ export function PawMatch() {
 
                     <div className="flex gap-3">
                       {animal.status === "Available" && (
-                        <Button className="flex-1 bg-[#F65075] hover:bg-[#F65075]/90 text-white rounded-full">
+                        <Button
+                          className="flex-1 bg-[#F65075] hover:bg-[#F65075]/90 text-white rounded-full"
+                          onClick={handleAdopt}
+                        >
                           Adopt
                         </Button>
                       )}
