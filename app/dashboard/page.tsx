@@ -1,9 +1,9 @@
-"use client"
+"use client";
 
-import { useState, useRef, useEffect } from "react"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
-import { motion, AnimatePresence } from "framer-motion"
+import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Heart,
   Menu,
@@ -22,15 +22,16 @@ import {
   Check,
   AlertCircle,
   Info,
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { PawMatch } from "@/components/dashboard/paw-match"
-import { FeedMap } from "@/components/dashboard/feed-map"
-import { VetNet } from "@/components/dashboard/vet-net"
-import { LawPaw } from "@/components/dashboard/law-paw"
-import { PawPortal } from "@/components/dashboard/paw-portal"
-import { DashboardOverview } from "@/components/dashboard/dashboard-overview"
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { PawMatch } from "@/components/dashboard/paw-match";
+import { FeedMap } from "@/components/dashboard/feed-map";
+import { VetNet } from "@/components/dashboard/vet-net";
+import { LawPaw } from "@/components/dashboard/law-paw";
+import { PawPortal } from "@/components/dashboard/paw-portal";
+import { DashboardOverview } from "@/components/dashboard/dashboard-overview";
+import { useUserStore } from "@/store/userStore";
 
 // Dummy notifications data
 const notifications = [
@@ -74,50 +75,56 @@ const notifications = [
     read: true,
     type: "warning",
   },
-]
+];
 
 export default function DashboardPage() {
-  const router = useRouter()
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false)
-  const [activeSection, setActiveSection] = useState("dashboard")
-  const [unreadNotifications, setUnreadNotifications] = useState(notifications.filter((n) => !n.read).length)
-  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
-  const notificationsRef = useRef<HTMLDivElement>(null)
-  const mainContentRef = useRef<HTMLDivElement>(null)
+  const router = useRouter();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [activeSection, setActiveSection] = useState("dashboard");
+  const [unreadNotifications, setUnreadNotifications] = useState(
+    notifications.filter((n) => !n.read).length,
+  );
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const notificationsRef = useRef<HTMLDivElement>(null);
+  const mainContentRef = useRef<HTMLDivElement>(null);
+  const { setAuthenticated } = useUserStore();
 
   const handleLogout = () => {
-    // Simulate logout
     setTimeout(() => {
-      router.push("/")
-    }, 500)
-  }
+      setAuthenticated(false);
+      router.push("/");
+    }, 500);
+  };
 
   const markAllAsRead = () => {
-    setUnreadNotifications(0)
-  }
+    setUnreadNotifications(0);
+  };
 
   // Reset scroll position when changing sections
   useEffect(() => {
     if (mainContentRef.current) {
-      mainContentRef.current.scrollTop = 0
-      window.scrollTo(0, 0)
+      mainContentRef.current.scrollTop = 0;
+      window.scrollTo(0, 0);
     }
-  }, [activeSection])
+  }, [activeSection]);
 
   // Close notifications dropdown when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (notificationsRef.current && !notificationsRef.current.contains(event.target as Node)) {
-        setIsNotificationsOpen(false)
+      if (
+        notificationsRef.current &&
+        !notificationsRef.current.contains(event.target as Node)
+      ) {
+        setIsNotificationsOpen(false);
       }
     }
 
-    document.addEventListener("mousedown", handleClickOutside)
+    document.addEventListener("mousedown", handleClickOutside);
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside)
-    }
-  }, [])
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const navItems = [
     { id: "dashboard", label: "Dashboard", icon: Home },
@@ -126,37 +133,37 @@ export default function DashboardPage() {
     { id: "vetnet", label: "VetNet", icon: Stethoscope },
     { id: "lawpaw", label: "LawPaw", icon: Scale },
     { id: "pawportal", label: "PawPortal", icon: BarChart3 },
-  ]
+  ];
 
   const renderActiveSection = () => {
     switch (activeSection) {
       case "pawmatch":
-        return <PawMatch />
+        return <PawMatch />;
       case "feedmap":
-        return <FeedMap />
+        return <FeedMap />;
       case "vetnet":
-        return <VetNet />
+        return <VetNet />;
       case "lawpaw":
-        return <LawPaw />
+        return <LawPaw />;
       case "pawportal":
-        return <PawPortal />
+        return <PawPortal />;
       default:
-        return <DashboardOverview onNavigate={setActiveSection} />
+        return <DashboardOverview onNavigate={setActiveSection} />;
     }
-  }
+  };
 
   const getNotificationIcon = (type: string) => {
     switch (type) {
       case "success":
-        return <Check className="h-5 w-5 text-[#58B8B2]" />
+        return <Check className="h-5 w-5 text-[#58B8B2]" />;
       case "warning":
-        return <AlertCircle className="h-5 w-5 text-[#F65075]" />
+        return <AlertCircle className="h-5 w-5 text-[#F65075]" />;
       case "info":
-        return <Info className="h-5 w-5 text-[#FFC49B]" />
+        return <Info className="h-5 w-5 text-[#FFC49B]" />;
       default:
-        return <Bell className="h-5 w-5 text-[#7AD3D1]" />
+        return <Bell className="h-5 w-5 text-[#7AD3D1]" />;
     }
-  }
+  };
 
   return (
     <div className="min-h-screen bg-[#F0FFFF]/50 flex pet-emoji-pattern">
@@ -187,7 +194,9 @@ export default function DashboardPage() {
                 <div className="h-10 w-10 rounded-full gradient-teal flex items-center justify-center">
                   <Heart className="h-5 w-5 text-white" />
                 </div>
-                <span className="text-2xl font-bold text-[#1A4A52]">PawVerse</span>
+                <span className="text-2xl font-bold text-[#1A4A52]">
+                  PawVerse
+                </span>
               </Link>
             </div>
 
@@ -241,7 +250,9 @@ export default function DashboardPage() {
                   <div className="h-8 w-8 rounded-full gradient-teal flex items-center justify-center">
                     <Heart className="h-4 w-4 text-white" />
                   </div>
-                  <span className="text-xl font-bold text-[#1A4A52]">PawVerse</span>
+                  <span className="text-xl font-bold text-[#1A4A52]">
+                    PawVerse
+                  </span>
                 </Link>
                 <button onClick={() => setIsSidebarOpen(false)}>
                   <X size={24} className="text-[#1A4A52]" />
@@ -254,8 +265,8 @@ export default function DashboardPage() {
                     <li key={item.id}>
                       <button
                         onClick={() => {
-                          setActiveSection(item.id)
-                          setIsSidebarOpen(false)
+                          setActiveSection(item.id);
+                          setIsSidebarOpen(false);
                         }}
                         className={`flex items-center gap-3 px-4 py-3 w-full text-left rounded-lg transition-colors ${
                           activeSection === item.id
@@ -283,7 +294,10 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="flex-1 bg-black/20" onClick={() => setIsSidebarOpen(false)}></div>
+            <div
+              className="flex-1 bg-black/20"
+              onClick={() => setIsSidebarOpen(false)}
+            ></div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -294,17 +308,24 @@ export default function DashboardPage() {
         <header className="glass-card shadow-sm py-4 px-6 sticky top-0 z-20 w-full">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <button className="md:hidden text-[#1A4A52]" onClick={() => setIsSidebarOpen(true)}>
+              <button
+                className="md:hidden text-[#1A4A52]"
+                onClick={() => setIsSidebarOpen(true)}
+              >
                 <Menu size={24} />
               </button>
               <h1 className="text-xl font-bold text-[#1A4A52]">
-                {navItems.find((item) => item.id === activeSection)?.label || "Dashboard"}
+                {navItems.find((item) => item.id === activeSection)?.label ||
+                  "Dashboard"}
               </h1>
             </div>
 
             <div className="flex items-center gap-4">
               <div className="relative hidden md:block">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#7AD3D1]" size={18} />
+                <Search
+                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#7AD3D1]"
+                  size={18}
+                />
                 <Input
                   placeholder="Search..."
                   className="pl-10 w-64 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring"
@@ -336,7 +357,9 @@ export default function DashboardPage() {
                       className="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-lg overflow-hidden z-50"
                     >
                       <div className="flex items-center justify-between p-4 border-b border-[#A0DADC]/30">
-                        <h3 className="font-medium text-[#1A4A52]">Notifications</h3>
+                        <h3 className="font-medium text-[#1A4A52]">
+                          Notifications
+                        </h3>
                         <Button
                           variant="ghost"
                           size="sm"
@@ -360,11 +383,19 @@ export default function DashboardPage() {
                               }`}
                             >
                               <div className="flex gap-3">
-                                <div className="flex-shrink-0 mt-1">{getNotificationIcon(notification.type)}</div>
+                                <div className="flex-shrink-0 mt-1">
+                                  {getNotificationIcon(notification.type)}
+                                </div>
                                 <div>
-                                  <p className="font-medium text-[#1A4A52]">{notification.title}</p>
-                                  <p className="text-sm text-[#2B6670]">{notification.description}</p>
-                                  <p className="text-xs text-[#7AD3D1] mt-1">{notification.time}</p>
+                                  <p className="font-medium text-[#1A4A52]">
+                                    {notification.title}
+                                  </p>
+                                  <p className="text-sm text-[#2B6670]">
+                                    {notification.description}
+                                  </p>
+                                  <p className="text-xs text-[#7AD3D1] mt-1">
+                                    {notification.time}
+                                  </p>
                                 </div>
                               </div>
                             </div>
@@ -372,7 +403,11 @@ export default function DashboardPage() {
                         )}
                       </div>
                       <div className="p-2 border-t border-[#A0DADC]/30 text-center">
-                        <Button variant="ghost" size="sm" className="text-xs text-[#1A4A52] w-full">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="text-xs text-[#1A4A52] w-full"
+                        >
                           View all notifications
                         </Button>
                       </div>
@@ -389,8 +424,10 @@ export default function DashboardPage() {
         </header>
 
         {/* Dashboard Content - Add left padding on desktop to account for sidebar */}
-        <main className={`p-6 transition-all duration-300`}>{renderActiveSection()}</main>
+        <main className={`p-6 transition-all duration-300`}>
+          {renderActiveSection()}
+        </main>
       </div>
     </div>
-  )
+  );
 }
