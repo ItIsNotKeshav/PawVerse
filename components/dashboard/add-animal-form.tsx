@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { supabase } from "@/lib/supabseclient";
 import {
   Select,
   SelectContent,
@@ -17,12 +18,16 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { toast } from "sonner";
+import { useUserStore } from "@/store/userStore";
+import { describe } from "node:test";
+import { Description } from "@radix-ui/react-alert-dialog";
 
 interface AddAnimalFormProps {
-  onClose: () => void;
+  onCloseAction: () => void;
 }
 
-export function AddAnimalForm({ onClose }: AddAnimalFormProps) {
+export function AddAnimalForm({ onCloseAction }: AddAnimalFormProps) {
   const [formData, setFormData] = useState({
     name: "",
     type: "",
@@ -34,6 +39,7 @@ export function AddAnimalForm({ onClose }: AddAnimalFormProps) {
     description: "",
     image: null,
   });
+  const { email } = useUserStore();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
@@ -66,12 +72,41 @@ export function AddAnimalForm({ onClose }: AddAnimalFormProps) {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    setTimeout(() => {
-      onSubmit(formData);
-      setIsSubmitting(false);
-      onClose();
-    }, 1500);
+    const handleAnimalUpload = async () => {
+      try {
+        const { error: createError } = await supabase.from("pets").insert([
+          {
+            name: formData.name,
+            email: email,
+            age: formData.age,
+            description: formData.description,
+            location: formData.location,
+            image: formData.image,
+            breed: formData.breed,
+            status: formData.status,
+            health: formData.health,
+            type: formData.type,
+          },
+        ]);
+        if (!createError) {
+          toast("Pet updated!", {
+            style: {
+              color: "green",
+            },
+          });
+        }
+        onCloseAction();
+      } catch (Err) {
+        toast("Error uploading!", {
+          style: {
+            color: "red",
+          },
+        });
+      } finally {
+        setIsSubmitting(false);
+      }
+    };
+    handleAnimalUpload();
   };
 
   return (
@@ -85,7 +120,7 @@ export function AddAnimalForm({ onClose }: AddAnimalFormProps) {
         <div className="sticky top-0 bg-white z-10 flex items-center justify-between p-6 border-b border-[#A0DADC]/30">
           <h2 className="text-xl font-bold text-[#1A4A52]">Add New Animal</h2>
           <button
-            onClick={onClose}
+            onClick={onCloseAction}
             className="h-8 w-8 rounded-full flex items-center justify-center hover:bg-[#A0DADC]/10"
           >
             <X size={20} className="text-[#2B6670]" />
@@ -269,8 +304,9 @@ export function AddAnimalForm({ onClose }: AddAnimalFormProps) {
                         type="file"
                         accept="image/jpeg,image/png"
                         className="hidden"
-                        onChange={handleImageChange}
-                        required
+                        onChange={() => {
+                          console.log("Image changed");
+                        }}
                       />
                       <Button
                         type="button"
@@ -293,7 +329,7 @@ export function AddAnimalForm({ onClose }: AddAnimalFormProps) {
             <Button
               type="button"
               variant="outline"
-              onClick={onClose}
+              onClick={onCloseAction}
               className="border-[#A0DADC] text-[#2B6670] hover:bg-[#2B6670]/10 rounded-full px-6"
             >
               Cancel
