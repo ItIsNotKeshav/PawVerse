@@ -89,7 +89,7 @@ export function SignUpForm({
 
       setAuthenticated(true);
       setEmail(values.email);
-      toast("Account created succesfully", {
+      toast("Account created succesfully!", {
         style: {
           color: "green",
         },
