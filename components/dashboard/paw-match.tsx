@@ -31,7 +31,7 @@ interface Animal {
   status: string;
   image?: string;
   description?: string;
-  location?: string;
+  location: string;
   health?: string;
   type?: string;
 }
