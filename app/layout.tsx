@@ -16,12 +16,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=instrument-sans@400,500,600,700&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/sf-pro-display" />
       </head>
-      <body className="font-instrument-sans">{children}</body>
+      <body className="font-sf-pro">{children}</body>
     </html>
   )
 }

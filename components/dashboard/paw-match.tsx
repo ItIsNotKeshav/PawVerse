@@ -4,14 +4,15 @@ import type React from "react"
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
-import { motion } from "framer-motion"
-import { Heart, Filter, Search, MapPin } from "lucide-react"
+import { motion, AnimatePresence } from "framer-motion"
+import { Heart, Filter, Search, MapPin, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
 import { AnimalCardSkeleton } from "@/components/ui/skeletons"
+import { AddAnimalForm } from "@/components/dashboard/add-animal-form"
 import { animals } from "@/data/paw-match"
 import type { Animal, AnimalFilters } from "@/types/paw-match"
 import type { LoadingState } from "@/types/common"
@@ -24,6 +25,7 @@ export function PawMatch() {
   })
   const [filteredAnimals, setFilteredAnimals] = useState<Animal[]>([])
   const [loadingState, setLoadingState] = useState<LoadingState>("loading")
+  const [showAddForm, setShowAddForm] = useState(false)
 
   useEffect(() => {
     // Simulate API call
@@ -63,6 +65,13 @@ export function PawMatch() {
   const handleStatusChange = (value: string) => {
     setLoadingState("loading")
     setFilters((prev) => ({ ...prev, status: value }))
+  }
+
+  const handleAddAnimal = (data: any) => {
+    console.log("New animal data:", data)
+    // In a real app, this would send the data to an API
+    // For now, we'll just show a success message
+    alert("Animal added successfully!")
   }
 
   const container = {
@@ -114,44 +123,54 @@ export function PawMatch() {
         transition={{ duration: 0.5, delay: 0.3 }}
         className="glass-card rounded-xl shadow-md p-6 mb-8"
       >
-        <div className="grid md:grid-cols-3 gap-4">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#7AD3D1]" size={18} />
-            <Input
-              placeholder="Search by name, breed, location..."
-              className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring"
-              value={filters.searchTerm}
-              onChange={handleSearchChange}
-            />
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
+          <div className="grid md:grid-cols-3 gap-4 w-full md:w-auto">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#7AD3D1]" size={18} />
+              <Input
+                placeholder="Search by name, breed, location..."
+                className="pl-10 border-[#A0DADC] focus:border-[#58B8B2] input-no-ring"
+                value={filters.searchTerm}
+                onChange={handleSearchChange}
+              />
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Filter size={18} className="text-[#7AD3D1]" />
+              <Select value={filters.animalType} onValueChange={handleAnimalTypeChange}>
+                <SelectTrigger className="border-[#A0DADC] focus:border-[#58B8B2] focus:ring-[#58B8B2]">
+                  <SelectValue placeholder="Animal Type" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Animals</SelectItem>
+                  <SelectItem value="dog">Dogs</SelectItem>
+                  <SelectItem value="cat">Cats</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Filter size={18} className="text-[#7AD3D1]" />
+              <Select value={filters.status} onValueChange={handleStatusChange}>
+                <SelectTrigger className="border-[#A0DADC] focus:border-[#58B8B2] focus:ring-[#58B8B2]">
+                  <SelectValue placeholder="Status" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Statuses</SelectItem>
+                  <SelectItem value="available">Available for Adoption</SelectItem>
+                  <SelectItem value="foster">Foster Only</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <Filter size={18} className="text-[#7AD3D1]" />
-            <Select value={filters.animalType} onValueChange={handleAnimalTypeChange}>
-              <SelectTrigger className="border-[#A0DADC] focus:border-[#58B8B2] focus:ring-[#58B8B2]">
-                <SelectValue placeholder="Animal Type" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Animals</SelectItem>
-                <SelectItem value="dog">Dogs</SelectItem>
-                <SelectItem value="cat">Cats</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Filter size={18} className="text-[#7AD3D1]" />
-            <Select value={filters.status} onValueChange={handleStatusChange}>
-              <SelectTrigger className="border-[#A0DADC] focus:border-[#58B8B2] focus:ring-[#58B8B2]">
-                <SelectValue placeholder="Status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Statuses</SelectItem>
-                <SelectItem value="available">Available for Adoption</SelectItem>
-                <SelectItem value="foster">Foster Only</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+          <Button
+            className="bg-[#F65075] hover:bg-[#F65075]/90 text-white rounded-full"
+            onClick={() => setShowAddForm(true)}
+          >
+            <Plus size={16} className="mr-2" />
+            Add Listing
+          </Button>
         </div>
       </motion.div>
 
@@ -203,7 +222,7 @@ export function PawMatch() {
                       )}
                       <Button
                         variant="outline"
-                        className="flex-1 border-[#A0DADC] text-[#2B6670] hover:bg-[#A0DADC]/10 rounded-full"
+                        className="flex-1 border-[#A0DADC] text-[#2B6670] hover:bg-[#2B6670]/10 rounded-full"
                       >
                         {animal.status === "Available" ? "Foster" : "Foster Now"}
                       </Button>
@@ -213,6 +232,11 @@ export function PawMatch() {
               </motion.div>
             ))}
       </motion.div>
+
+      {/* Add Animal Form Modal */}
+      <AnimatePresence>
+        {showAddForm && <AddAnimalForm onClose={() => setShowAddForm(false)} onSubmit={handleAddAnimal} />}
+      </AnimatePresence>
     </div>
   )
 }

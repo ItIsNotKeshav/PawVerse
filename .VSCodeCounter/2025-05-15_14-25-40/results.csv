@@ -1,0 +1,12 @@
+"filename", "language", "TypeScript JSX", "CSS", "TypeScript", "comment", "blank", "total"
+"/home/itisnotkeshav/Documents/PawVerse/app/auth/callback/route.ts", "TypeScript", 0, 0, 11, 2, 5, 18
+"/home/itisnotkeshav/Documents/PawVerse/app/client-layout.tsx", "TypeScript JSX", 13, 0, 0, 0, 3, 16
+"/home/itisnotkeshav/Documents/PawVerse/app/dashboard/loading.tsx", "TypeScript JSX", 3, 0, 0, 0, 1, 4
+"/home/itisnotkeshav/Documents/PawVerse/app/dashboard/page.tsx", "TypeScript JSX", 359, 0, 0, 12, 26, 397
+"/home/itisnotkeshav/Documents/PawVerse/app/globals.css", "CSS", 0, 116, 0, 4, 28, 148
+"/home/itisnotkeshav/Documents/PawVerse/app/layout.tsx", "TypeScript JSX", 22, 0, 0, 0, 3, 25
+"/home/itisnotkeshav/Documents/PawVerse/app/login/page.tsx", "TypeScript JSX", 11, 0, 0, 0, 2, 13
+"/home/itisnotkeshav/Documents/PawVerse/app/not-found.tsx", "TypeScript JSX", 16, 0, 0, 0, 2, 18
+"/home/itisnotkeshav/Documents/PawVerse/app/page.tsx", "TypeScript JSX", 9, 0, 0, 0, 2, 11
+"/home/itisnotkeshav/Documents/PawVerse/app/signup/page.tsx", "TypeScript JSX", 11, 0, 0, 0, 2, 13
+"Total", "-", 444, 116, 11, 18, 74, 663
