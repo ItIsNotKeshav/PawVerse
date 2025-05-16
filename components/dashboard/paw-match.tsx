@@ -303,7 +303,7 @@ export function PawMatch() {
                       </Badge>
                     </div>
                     <p className="text-[#2B6670] mb-1">{animal.breed}</p>
-                    <p className="text-[#2B6670] mb-3">{animal.age}</p>
+                    <p className="text-[#2B6670] mb-3">{animal.age} years</p>
 
                     <div className="flex items-center gap-1 text-sm text-[#2B6670] mb-4">
                       <MapPin size={14} />

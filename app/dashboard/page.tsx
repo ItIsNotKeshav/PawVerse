@@ -34,6 +34,7 @@ import { DashboardOverview } from "@/components/dashboard/dashboard-overview";
 import ApplicationsPage from "./approvals/page";
 import { useUserStore } from "@/store/userStore";
 import Image from "next/image";
+import { ChatButton } from "@/components/ChatButton";
 
 // Dummy notifications data
 const notifications = [
@@ -171,7 +172,9 @@ export default function DashboardPage() {
   };
 
   return (
+    
     <div className="min-h-screen bg-[#F0FFFF]/50 flex pet-emoji-pattern">
+      <ChatButton />
       {/* Floating Sidebar Toggle Button - Always visible */}
 
       {/* Floating Sidebar - Desktop */}

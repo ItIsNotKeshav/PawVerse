@@ -25,3 +25,4 @@ notes-self.txt
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.VSCodeCounter

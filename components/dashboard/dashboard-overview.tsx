@@ -6,6 +6,7 @@ import { Heart, MapPin, Stethoscope } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatCardSkeleton } from "@/components/ui/skeletons";
 import type { LoadingState } from "@/types/common";
+import { ChatButton } from "../ChatButton";
 
 interface DashboardOverviewProps {
   onNavigate: (section: string) => void;
@@ -61,6 +62,7 @@ export function DashboardOverview({ onNavigate }: DashboardOverviewProps) {
 
   return (
     <div>
+      
       <div className="mb-8">
         <h2 className="text-2xl font-bold text-[#1A4A52] mb-2">
           Welcome back, Animal Lover!

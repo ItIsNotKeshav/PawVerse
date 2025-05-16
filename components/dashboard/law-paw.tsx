@@ -1,18 +1,29 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { Scale, Upload, AlertTriangle, Info } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Scale, Upload, AlertTriangle, Info } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const legalGuides = [
   {
@@ -45,33 +56,42 @@ const legalGuides = [
     content:
       "Law enforcement and animal control officers may have the authority to seize animals they reasonably believe are being abused or neglected. The legal standard for seizure varies by jurisdiction, but generally requires evidence that the animal is in immediate danger or suffering.",
   },
-]
+];
 
 export function LawPaw() {
-  const [abuseType, setAbuseType] = useState("")
-  const [location, setLocation] = useState("")
-  const [description, setDescription] = useState("")
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  const [abuseType, setAbuseType] = useState("");
+  const [location, setLocation] = useState("");
+  const [description, setDescription] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  // New handler: autofill report form with Indian static data
+  const handleAutoFill = () => {
+    setAbuseType("neglect");
+    setLocation("Mumbai, Maharashtra");
+    setDescription(
+      "I have witnessed severe neglect in my area; animals are left unattended and suffering in poor conditions. Please investigate."
+    );
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+    e.preventDefault();
+    setIsSubmitting(true);
 
     // Simulate form submission
     setTimeout(() => {
-      setIsSubmitting(false)
-      setIsSubmitted(true)
+      setIsSubmitting(false);
+      setIsSubmitted(true);
 
       // Reset form after showing success message
       setTimeout(() => {
-        setAbuseType("")
-        setLocation("")
-        setDescription("")
-        setIsSubmitted(false)
-      }, 5000)
-    }, 1500)
-  }
+        setAbuseType("");
+        setLocation("");
+        setDescription("");
+        setIsSubmitted(false);
+      }, 5000);
+    }, 1500);
+  };
 
   return (
     <div className="py-8">
@@ -93,10 +113,10 @@ export function LawPaw() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-[#7AD3D1] max-w-2xl"
+            className="text-[#2B6670]/75 max-w-2xl"
           >
-            Report animal abuse and access legal resources. Help protect animals by reporting violations and learning
-            about animal protection laws.
+            Report animal abuse and access legal resources. Help protect animals
+            by reporting violations and learning about animal protection laws.
           </motion.p>
         </div>
       </div>
@@ -117,12 +137,25 @@ export function LawPaw() {
             <Card className="border-none glass-card shadow-md">
               <CardContent className="p-6">
                 <div className="mb-6">
-                  <h3 className="text-xl font-bold text-[#2B6670] mb-2">Report Animal Abuse</h3>
-                  <p className="text-[#7AD3D1]">
-                    Fill out this form to report animal abuse or neglect. Your report will be handled confidentially.
+                  <h3 className="text-xl font-bold text-[#2B6670] mb-2">
+                    Report Animal Abuse
+                  </h3>
+                  <p className="text-[#2B6670]/75">
+                    Fill out this form to report animal abuse or neglect. Your
+                    report will be handled confidentially.
                   </p>
                 </div>
-
+                {/* New Auto Fill button */}
+                <div className="flex justify-end mb-4">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleAutoFill}
+                    className="px-4"
+                  >
+                    Auto Fill
+                  </Button>
+                </div>
                 {isSubmitted ? (
                   <motion.div
                     initial={{ opacity: 0, scale: 0.9 }}
@@ -134,16 +167,23 @@ export function LawPaw() {
                         <Scale className="h-6 w-6 text-[#58B8B2]" />
                       </div>
                     </div>
-                    <h4 className="text-lg font-bold text-[#2B6670] mb-1">Report Submitted</h4>
-                    <p className="text-[#7AD3D1]">
-                      Thank you for your report. Our team will review it and take appropriate action.
+                    <h4 className="text-lg font-bold text-[#2B6670] mb-1">
+                      Report Submitted
+                    </h4>
+                    <p className="text-[#2B6670]/75">
+                      Thank you for your report. Our team will review it and
+                      take appropriate action.
                     </p>
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-2">
                       <Label htmlFor="abuse-type">Type of Abuse</Label>
-                      <Select value={abuseType} onValueChange={setAbuseType} required>
+                      <Select
+                        value={abuseType}
+                        onValueChange={setAbuseType}
+                        required
+                      >
                         <SelectTrigger
                           id="abuse-type"
                           className="border-[#A0DADC] focus:border-[#58B8B2] focus:ring-[#58B8B2]"
@@ -151,11 +191,19 @@ export function LawPaw() {
                           <SelectValue placeholder="Select type of abuse" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="physical">Physical Abuse</SelectItem>
+                          <SelectItem value="physical">
+                            Physical Abuse
+                          </SelectItem>
                           <SelectItem value="neglect">Neglect</SelectItem>
-                          <SelectItem value="abandonment">Abandonment</SelectItem>
-                          <SelectItem value="hoarding">Animal Hoarding</SelectItem>
-                          <SelectItem value="fighting">Animal Fighting</SelectItem>
+                          <SelectItem value="abandonment">
+                            Abandonment
+                          </SelectItem>
+                          <SelectItem value="hoarding">
+                            Animal Hoarding
+                          </SelectItem>
+                          <SelectItem value="fighting">
+                            Animal Fighting
+                          </SelectItem>
                           <SelectItem value="other">Other</SelectItem>
                         </SelectContent>
                       </Select>
@@ -188,9 +236,11 @@ export function LawPaw() {
                     <div className="space-y-2">
                       <Label htmlFor="evidence">Evidence (Optional)</Label>
                       <div className="border-2 border-dashed border-[#A0DADC] rounded-lg p-6 text-center">
-                        <Upload className="h-8 w-8 text-[#7AD3D1] mx-auto mb-2" />
-                        <p className="text-[#7AD3D1] mb-2">Drag and drop files here or click to browse</p>
-                        <p className="text-xs text-[#7AD3D1]/70">
+                        <Upload className="h-8 w-8 text-[#2B6670]/75 mx-auto mb-2" />
+                        <p className="text-[#2B6670]/75 mb-2">
+                          Drag and drop files here or click to browse
+                        </p>
+                        <p className="text-xs text-[#2B6670]/75/70">
                           Accepted formats: JPG, PNG, MP4, MOV (Max size: 10MB)
                         </p>
                         <Input
@@ -203,7 +253,9 @@ export function LawPaw() {
                         <Button
                           type="button"
                           variant="outline"
-                          onClick={() => document.getElementById("evidence")?.click()}
+                          onClick={() =>
+                            document.getElementById("evidence")?.click()
+                          }
                           className="mt-4 border-[#A0DADC] text-[#58B8B2] hover:bg-[#A0DADC]/10 rounded-full"
                         >
                           Browse Files
@@ -235,9 +287,12 @@ export function LawPaw() {
             <Card className="border-none glass-card shadow-md">
               <CardContent className="p-6">
                 <div className="mb-6">
-                  <h3 className="text-xl font-bold text-[#2B6670] mb-2">Reporting Guidelines</h3>
-                  <p className="text-[#7AD3D1]">
-                    Follow these guidelines to ensure your report is effective and actionable.
+                  <h3 className="text-xl font-bold text-[#2B6670] mb-2">
+                    Reporting Guidelines
+                  </h3>
+                  <p className="text-[#2B6670]/75">
+                    Follow these guidelines to ensure your report is effective
+                    and actionable.
                   </p>
                 </div>
 
@@ -247,9 +302,12 @@ export function LawPaw() {
                       <AlertTriangle className="h-4 w-4 text-[#F65075]" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-[#2B6670] mb-1">Emergency Situations</h4>
-                      <p className="text-sm text-[#7AD3D1]">
-                        If an animal is in immediate danger, contact local animal control or law enforcement directly.
+                      <h4 className="font-bold text-[#2B6670] mb-1">
+                        Emergency Situations
+                      </h4>
+                      <p className="text-sm text-[#2B6670]/75">
+                        If an animal is in immediate danger, contact local
+                        animal control or law enforcement directly.
                       </p>
                     </div>
                   </div>
@@ -259,10 +317,12 @@ export function LawPaw() {
                       <Info className="h-4 w-4 text-[#58B8B2]" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-[#2B6670] mb-1">Be Specific</h4>
-                      <p className="text-sm text-[#7AD3D1]">
-                        Include as many details as possible: dates, times, locations, descriptions of the animals and
-                        the abuse.
+                      <h4 className="font-bold text-[#2B6670] mb-1">
+                        Be Specific
+                      </h4>
+                      <p className="text-sm text-[#2B6670]/75">
+                        Include as many details as possible: dates, times,
+                        locations, descriptions of the animals and the abuse.
                       </p>
                     </div>
                   </div>
@@ -272,9 +332,12 @@ export function LawPaw() {
                       <Upload className="h-4 w-4 text-[#A0DADC]" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-[#2B6670] mb-1">Document Evidence</h4>
-                      <p className="text-sm text-[#7AD3D1]">
-                        Photos, videos, and other documentation can significantly strengthen your report.
+                      <h4 className="font-bold text-[#2B6670] mb-1">
+                        Document Evidence
+                      </h4>
+                      <p className="text-sm text-[#2B6670]/75">
+                        Photos, videos, and other documentation can
+                        significantly strengthen your report.
                       </p>
                     </div>
                   </div>
@@ -284,17 +347,22 @@ export function LawPaw() {
                       <Scale className="h-4 w-4 text-[#FFC49B]" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-[#2B6670] mb-1">Stay Safe</h4>
-                      <p className="text-sm text-[#7AD3D1]">
-                        Never put yourself in danger to document abuse. Your safety comes first.
+                      <h4 className="font-bold text-[#2B6670] mb-1">
+                        Stay Safe
+                      </h4>
+                      <p className="text-sm text-[#2B6670]/75">
+                        Never put yourself in danger to document abuse. Your
+                        safety comes first.
                       </p>
                     </div>
                   </div>
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-[#A0DADC]/30">
-                  <h4 className="font-bold text-[#2B6670] mb-3">What Happens Next?</h4>
-                  <ol className="space-y-2 text-[#7AD3D1] list-decimal list-inside">
+                  <h4 className="font-bold text-[#2B6670] mb-3">
+                    What Happens Next?
+                  </h4>
+                  <ol className="space-y-2 text-[#2B6670]/75 list-decimal list-inside">
                     <li>Our team reviews your report within 24-48 hours</li>
                     <li>We may contact you for additional information</li>
                     <li>Reports are forwarded to appropriate authorities</li>
@@ -314,15 +382,22 @@ export function LawPaw() {
             className="glass-card rounded-xl shadow-md p-6"
           >
             <div className="mb-6">
-              <h3 className="text-xl font-bold text-[#2B6670] mb-2">Animal Protection Laws</h3>
-              <p className="text-[#7AD3D1]">
-                Understanding animal protection laws can help you identify and report violations effectively.
+              <h3 className="text-xl font-bold text-[#2B6670] mb-2">
+                Animal Protection Laws
+              </h3>
+              <p className="text-[#2B6670]/75">
+                Understanding animal protection laws can help you identify and
+                report violations effectively.
               </p>
             </div>
 
             <Accordion type="single" collapsible className="w-full">
               {legalGuides.map((guide) => (
-                <AccordionItem key={guide.id} value={guide.id} className="border-b border-[#A0DADC]/30">
+                <AccordionItem
+                  key={guide.id}
+                  value={guide.id}
+                  className="border-b border-[#A0DADC]/30"
+                >
                   <AccordionTrigger className="text-[#2B6670] hover:text-[#2B6670] hover:no-underline py-4">
                     <div className="flex items-center gap-3 text-left">
                       <div className="h-8 w-8 rounded-full bg-[#2B6670]/10 flex items-center justify-center">
@@ -331,7 +406,9 @@ export function LawPaw() {
                       <span className="font-medium">{guide.title}</span>
                     </div>
                   </AccordionTrigger>
-                  <AccordionContent className="text-[#7AD3D1] pl-11 pr-4 pb-4">{guide.content}</AccordionContent>
+                  <AccordionContent className="text-[#2B6670]/75 pl-11 pr-4 pb-4">
+                    {guide.content}
+                  </AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
@@ -343,9 +420,11 @@ export function LawPaw() {
                 </div>
                 <div>
                   <h4 className="font-bold text-[#2B6670] mb-1">Disclaimer</h4>
-                  <p className="text-sm text-[#7AD3D1]">
-                    This information is provided for educational purposes only and does not constitute legal advice.
-                    Laws vary by jurisdiction. Consult with a qualified attorney for specific legal guidance.
+                  <p className="text-sm text-[#2B6670]/75">
+                    This information is provided for educational purposes only
+                    and does not constitute legal advice. Laws vary by
+                    jurisdiction. Consult with a qualified attorney for specific
+                    legal guidance.
                   </p>
                 </div>
               </div>
@@ -354,5 +433,5 @@ export function LawPaw() {
         </TabsContent>
       </Tabs>
     </div>
-  )
+  );
 }

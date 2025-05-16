@@ -48,8 +48,29 @@ export default function AdoptionInterestPage() {
     what_led: "", //
   });
 
+  // New handler: autofill form with Indian static data
+  const handleAutoFill = () => {
+    setForm({
+      full_name: "Rajesh Kumar",
+      email: "rajesh@example.com",
+      phonenumber: "9876543210",
+      address: "Mumbai, Maharashtra",
+      employed: "yes",
+      salary: "600000",
+      pet_history: "yes",
+      marital_status: "Married",
+      member_at_home: "yes",
+      working_hours: "9",
+      freq_transfers: "no",
+      pet_allergies: "no",
+      children: "yes",
+      why_adopt: "I've always loved pets and want a companion.",
+      what_led: "Inspired by a family friend’s experience.",
+    });
+  };
+
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setForm((p) => ({ ...p, [name]: value }));
@@ -75,13 +96,23 @@ export default function AdoptionInterestPage() {
 
   return (
     <div className="p-6 max-w-3xl mx-auto">
-      <motion.h1
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className="text-2xl font-bold mb-4"
-      >
-        Pet Adoption Interest Form {petId ? `#${petId}` : ""}
-      </motion.h1>
+      <div className="flex items-center justify-between mb-4">
+        <motion.h1
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-2xl font-bold"
+        >
+          Pet Adoption Interest Form {petId ? `#${petId}` : ""}
+        </motion.h1>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={handleAutoFill}
+          className="px-4"
+        >
+          Auto Fill
+        </Button>
+      </div>
 
       <div className="p-4 mb-6 bg-yellow-50 border-l-4 border-yellow-400">
         <p className="text-sm">

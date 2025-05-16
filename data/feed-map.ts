@@ -1,21 +1,21 @@
-import type { FeedingPoint, Volunteer } from "@/types/feed-map"
+import type { FeedingPoint, Volunteer } from "@/types/feed-map";
 
 export const feedingPoints: FeedingPoint[] = [
   {
     id: 1,
-    name: "Central Park",
-    address: "5th Ave, New York, NY",
+    name: "Lodhi Garden",
+    address: "Lodhi Road, New Delhi",
     time: "8:00 AM - 9:00 AM",
     date: "Daily",
     volunteers: 3,
     maxVolunteers: 5,
-    animals: "Stray cats and birds",
+    animals: "Stray dogs and birds",
     coordinates: { x: 35, y: 25 },
   },
   {
     id: 2,
-    name: "Riverside Park",
-    address: "Riverside Dr, New York, NY",
+    name: "Marine Drive",
+    address: "Marine Drive, Mumbai",
     time: "7:30 AM - 8:30 AM",
     date: "Mon, Wed, Fri",
     volunteers: 2,
@@ -25,8 +25,8 @@ export const feedingPoints: FeedingPoint[] = [
   },
   {
     id: 3,
-    name: "Washington Square Park",
-    address: "Washington Square, New York, NY",
+    name: "Cubbon Park",
+    address: "MG Road, Bengaluru",
     time: "6:00 PM - 7:00 PM",
     date: "Daily",
     volunteers: 4,
@@ -36,32 +36,62 @@ export const feedingPoints: FeedingPoint[] = [
   },
   {
     id: 4,
-    name: "Battery Park",
-    address: "Battery Park, New York, NY",
+    name: "Nehru Park",
+    address: "Nehru Park, Mumbai",
     time: "5:30 PM - 6:30 PM",
     date: "Tue, Thu, Sat",
     volunteers: 1,
     maxVolunteers: 3,
-    animals: "Stray cats",
+    animals: "Stray dogs",
     coordinates: { x: 75, y: 65 },
   },
   {
     id: 5,
-    name: "Prospect Park",
-    address: "Prospect Park, Brooklyn, NY",
+    name: "Mahatma Gandhi Park",
+    address: "Mahatma Gandhi Rd, Jaipur",
     time: "9:00 AM - 10:00 AM",
     date: "Weekends",
     volunteers: 5,
     maxVolunteers: 6,
-    animals: "Various wildlife and strays",
+    animals: "Various stray animals",
     coordinates: { x: 25, y: 75 },
   },
-]
+];
 
 export const volunteers: Volunteer[] = [
-  { id: 1, name: "Sarah Johnson", role: "Coordinator", status: "Active", schedule: "Daily" },
-  { id: 2, name: "Michael Chen", role: "Feeder", status: "Active", schedule: "Weekends" },
-  { id: 3, name: "Emma Wilson", role: "Feeder", status: "On Leave", schedule: "Mon, Wed, Fri" },
-  { id: 4, name: "David Kim", role: "Coordinator", status: "Active", schedule: "Tue, Thu" },
-  { id: 5, name: "Olivia Martinez", role: "Feeder", status: "Active", schedule: "Daily" },
-]
+  {
+    id: 1,
+    name: "Rajesh Kumar",
+    role: "Coordinator",
+    status: "Active",
+    schedule: "Daily",
+  },
+  {
+    id: 2,
+    name: "Priya Singh",
+    role: "Feeder",
+    status: "Active",
+    schedule: "Weekends",
+  },
+  {
+    id: 3,
+    name: "Amit Patel",
+    role: "Feeder",
+    status: "On Leave",
+    schedule: "Mon, Wed, Fri",
+  },
+  {
+    id: 4,
+    name: "Sneha Rao",
+    role: "Coordinator",
+    status: "Active",
+    schedule: "Tue, Thu",
+  },
+  {
+    id: 5,
+    name: "Neha Gupta",
+    role: "Feeder",
+    status: "Active",
+    schedule: "Daily",
+  },
+];
