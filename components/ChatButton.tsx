@@ -26,10 +26,10 @@ export function ChatButton() {
   };
 
   const getEndpoint = () => {
-    if (mode === "short") return "http://10.201.59.5:8000/ask-short";
-    if (mode === "medium") return "http://10.201.59.5:8000/ask-medium";
-    if (mode === "long") return "http://10.201.59.5:8000/ask-long";
-    return "http://10.201.59.5:8000/ask-short";
+    if (mode === "short") return "http://localhost:8000/ask-short";
+    if (mode === "medium") return "http://localhost:8000/ask-medium";
+    if (mode === "long") return "http://localhost:8000/ask-long";
+    return "http://localhost:8000/ask-short";
   };
 
   const handleSend = async () => {

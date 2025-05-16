@@ -150,7 +150,7 @@ export function AddAnimalForm({ onCloseAction }: AddAnimalFormProps) {
     };
     try {
       const response = await axios.post(
-        "http://10.201.59.5:8000/predict_adoption",
+        "http://localhost:8000/predict_adoption",
         requestBody,
         { headers: { "Content-Type": "application/json" } }
       );
