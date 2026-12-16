@@ -44,7 +44,7 @@ schemas/, types/           Zod schemas and TypeScript types
 
 ## Getting started
 
-You need Node.js. The repo has both `package-lock.json` and `pnpm-lock.yaml`. These steps use npm.
+You need Node.js 22 or newer: the Supabase client in `package-lock.json` (2.120.1, updated for a security fix in `@supabase/auth-js`) requires it. The repo has both `package-lock.json` and `pnpm-lock.yaml`. These steps use npm.
 
 ```bash
 npm install --legacy-peer-deps   # @studio-freight/react-lenis declares an older React peer range
